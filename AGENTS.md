@@ -29,9 +29,10 @@ Paths below are relative to that root.
 Find this contract in the same spirit. Stop at the first `AGENTS.md` that contains `gabriel-skills-agents`:
 
 1. `AGENTS.md` at the workspace root
-2. `~/.claude/AGENTS.md`
-3. The `AGENTS.md` beside `skills/` when this repository is the open workspace
-4. The `AGENTS.md` beside the installed plugin's `skills/` folder
+2. `$CODEX_HOME/AGENTS.md` when `CODEX_HOME` is set, otherwise `~/.codex/AGENTS.md`
+3. `~/.claude/gabriel-skills/AGENTS.md`
+4. The `AGENTS.md` beside `skills/` when this repository is the open workspace
+5. The `AGENTS.md` beside the installed plugin's `skills/` folder
 
 If required files are missing from all roots: say the pack is not installed. Do **not** invent weaker standards. Point at:
 
