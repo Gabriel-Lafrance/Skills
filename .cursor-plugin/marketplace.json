@@ -4,23 +4,29 @@
     "name": "Gabriel Lafrance"
   },
   "metadata": {
-    "description": "Gabriel Lafrance engineering toolkit: skills, an AGENTS.md contract, and lint/format templates.",
-    "version": "2.0.0"
+    "description": "Gabriel Lafrance engineering toolkit: skills and an AGENTS.md contract.",
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "gabriel-skills",
       "source": ".",
-      "description": "Engineering toolkit: agent skills, an AGENTS.md contract, and ESLint/Prettier templates.",
-      "version": "2.0.0",
+      "description": "Engineering toolkit: agent skills and an AGENTS.md contract.",
+      "version": "2.1.0",
       "homepage": "https://github.com/Gabriel-Lafrance/Skills",
       "repository": "https://github.com/Gabriel-Lafrance/Skills",
       "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "skills",
+        "planning",
+        "code-quality",
+        "review",
+        "documents"
+      ],
       "keywords": [
         "skills",
         "commands",
-        "eslint",
-        "prettier",
         "toolkit",
         "architecture",
         "code-quality",
