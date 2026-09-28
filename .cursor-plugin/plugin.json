@@ -1,7 +1,7 @@
 {
   "name": "gabriel-skills",
-  "version": "2.1.0",
-  "description": "Engineering toolkit: agent skills, an AGENTS.md contract, and ESLint/Prettier templates.",
+  "version": "2.2.0",
+  "description": "Engineering toolkit: agent skills and an AGENTS.md contract.",
   "author": {
     "name": "Gabriel Lafrance"
   },
@@ -11,8 +11,6 @@
   "keywords": [
     "skills",
     "commands",
-    "eslint",
-    "prettier",
     "toolkit",
     "architecture",
     "code-quality",
