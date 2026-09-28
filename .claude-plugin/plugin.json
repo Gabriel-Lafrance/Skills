@@ -1,0 +1,23 @@
+{
+  "name": "gabriel-skills",
+  "version": "2.2.0",
+  "description": "Engineering toolkit: agent skills and an AGENTS.md contract.",
+  "author": {
+    "name": "Gabriel Lafrance"
+  },
+  "homepage": "https://github.com/Gabriel-Lafrance/Skills",
+  "repository": "https://github.com/Gabriel-Lafrance/Skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "commands",
+    "toolkit",
+    "architecture",
+    "code-quality",
+    "unslop",
+    "design",
+    "review"
+  ],
+  "skills": "./skills",
+  "commands": "./commands"
+}
