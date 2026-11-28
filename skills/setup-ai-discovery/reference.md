@@ -112,6 +112,18 @@ Emit valid JSON-LD in server HTML matching visible page content:
 | `FAQPage` | Pages with visible Q&A sections | Questions and answers matching the visible server-rendered text verbatim |
 | `BreadcrumbList` | Nested marketing, docs, and comparison pages | Exact canonical URL hierarchy matching the current locale |
 
+## Technical hygiene checklist
+
+Check alongside crawlability and structured data (in **Audit** mode, report gaps without editing; in **Build** mode, fix in-scope items under Step 5 and verify every edited hygiene item in Step 7):
+
+| Area | What to verify | Pass bar |
+| --- | --- | --- |
+| Core Web Vitals | Report **field data** (CrUX / RUM: LCP, INP, CLS) and **lab runs** (Lighthouse / PageSpeed lab: LCP, CLS, TBT) separately ([Google Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals), [lab limits](https://web.dev/articles/vitals#lab_tools_to_measure_core_web_vitals)) | Good thresholds reported per source; never treat lab LCP/CLS alone as a field pass or claim Lighthouse measured INP; mark `Not checked` per unavailable metric |
+| Images and media | Public marketing and guide images (inspectable in HTML/code even without Web Vitals telemetry) | Compressed WebP/AVIF, explicit `width`/`height` or aspect ratio to reserve image layout space (measured CLS still covers the whole page), descriptive filenames, descriptive `alt` on informative images, and `alt=""` on decorative images ([W3C decorative images](https://www.w3.org/WAI/tutorials/images/decorative/)) |
+| Internal link graph | Links across navigation, hubs, and articles | Zero orphan public pages, zero internal links pointing to `3xx` redirects or `4xx` URLs, priority revenue pages reachable within 3 clicks from home (practitioner heuristic) |
+| Query parameters, facets, and pagination | Non-content params (`?utm_*`, `?sort=`, `?filter=`) vs content-bearing sequences (`?page=2`, canonical item IDs) | Self-referencing canonical strips only non-content/equivalent parameters; distinct paginated pages keep their own self-referencing canonicals ([Google pagination guidance](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)); duplicate facet views use crawlable `noindex` or clean parameter handling without blocking canonical discovery |
+| Evergreen URL hygiene | New permanent marketing, guide, and comparison slugs | Short, lowercase, hyphenated, dateless slugs; never rename already-indexed URLs without an explicit `301`/`308` migration plan |
+
 ## Search engine submission
 
 Run submission actions **only when the user explicitly authorized external submission** (requires owner account access for dashboard steps; in Audit or Build-only runs, output this section as a checklist without submitting URLs). Submit mode uses **existing** verified ownership proofs only: creating production DNS records, publishing a verification HTML file/meta tag in the repo, configuring IndexNow, or granting Bing ongoing Search Console access via GSC import each require **separate explicit authorization** beyond Submit mode.
