@@ -56,8 +56,10 @@ Use [Measurement scorecard](reference.md#measurement-scorecard).
 Use [Citation and entity log](reference.md#citation-and-entity-log).
 
 1. Save every URL cited across the measured answers and tally which third-party domains dominate citations in the niche. Record **observable page traits** (structured tables, original benchmarks, community consensus, directory profiles) and label any inference about *why* an engine selected a URL, or any uncited source match, explicitly as a **hypothesis**.
-2. Map concrete off-site actions:
+2. Map concrete off-site actions (read-only audit recommendations; do not send outreach or edit external profiles during the audit):
    - **"Best X" listicles:** Note recurring articles AI keeps citing; prepare factual author outreach with verified numbers and clear product positioning.
+   - **Competitor link-gap and unlinked brand mentions:** Identify authoritative domains citing or linking to competitors' comparison or resource pages that omit your product, plus unlinked mentions of your brand where a factual link request fits.
+   - **Linkable-asset gaps:** Note observed niche examples where comparable original assets (public benchmarks, interactive calculators, or hands-on teardowns) are already cited or linked, and flag missing assets as **hypotheses** for earning third-party citations and backlinks.
    - **Community and video sources:** Capture specific Reddit threads and YouTube videos cited in answers.
    - **Directories and profiles:** Audit G2, Capterra, GitHub, Crunchbase, social bios, and app stores for stale pricing, dead links, or retired product descriptions.
 3. **Enforce entity consistency:** Confirm your one-line company and product description matches across your site, `llms.txt`, JSON-LD, and third-party profiles. Where AI confuses you with an unrelated namesake or repeats a wrong claim, trace the claim to its cited URL (or mark an uncited match as a hypothesis) and route owned-source fixes to the owning workflow rather than editing files during a read-only audit.
@@ -80,7 +82,7 @@ Skip this step if the product has no public API, SDK, CLI, or MCP server. Otherw
 
 ### 6. Close the measurement loop
 
-1. **Connect to business outcomes:** Track AI referrals, signups, and demos in the repo's analytics stack (GA4, PostHog, server referrer logs, and self-reported signup attribution).
+1. **Connect to business outcomes:** Track AI referrals, signups, and demos in the repo's analytics stack (GA4, PostHog, server referrer logs, and self-reported signup attribution). Separately, when comparable **branded-filtered property-level Google Search Console totals** are available (do not sum `query + page` rows or use capped row exports; [GSC data aggregation](https://support.google.com/webmasters/answer/7576553)), report directional branded search impressions and clicks alongside AI referrals as a practitioner brand-demand signal (mark `Not checked: branded-filtered GSC property totals unavailable` when only incomplete, page-level, or single-period data are available).
 2. **Prioritize by revenue impact:** Fix in this order: (1) crawler/WAF blocks and wrong branded pricing/disclaimers, (2) high-intent comparisons and cited-but-not-recommended pages, (3) dominant third-party citation gaps, (4) zero-recommendation buyer questions.
 3. **Ship and rerun:** After fixes ship through their owning skills, rerun the exact saved baseline prompt set under the same engine, mode, and locale conditions and record the before/after delta. Repeat on a regular cadence and whenever competitors or frontier models change materially.
 
@@ -90,6 +92,6 @@ Open with the [final report](../rules/writing-style.md#final-report) three-line 
 
 1. **Audit scope and conditions:** Date, engines/models tested, API vs consumer mode, countries/locales, prompt count, and anything `Not checked`.
 2. **Scorecard summary (segmented by engine, mode, and locale):** Discovery mention, citation, and recommendation rates, average/median **recommendation position**, separate **Mention Share of Voice** and **Recommendation Share of Voice** vs competitors (including newly discovered competitors), zero-recommendation gaps, and Branded accuracy defects.
-3. **Citation and entity findings:** Top cited domains, third-party outreach/correction list, and traced false claims.
+3. **Citation, off-site, and entity findings:** Top cited domains, third-party outreach/correction list (including competitor link-gaps, unlinked mentions, and linkable-asset hypotheses), traced false claims, and branded search demand trend from comparable branded-filtered GSC property totals alongside AI referrals (or `Not checked: branded-filtered GSC property totals unavailable`).
 4. **Devtool / MCP check** (if applicable, otherwise `Does not apply`).
 5. **Prioritized fix queue:** Ranked by customer/revenue impact, tagging each item with its owning skill (`setup-ai-discovery`, `write-seo-article`, `teardown-competitor-llms`, or off-site outreach) and the exact baseline prompts to rerun after shipping.
