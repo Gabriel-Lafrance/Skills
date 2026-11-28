@@ -21,8 +21,8 @@ Audit, implement, verify, and submit a site's technical search and AI-agent disc
 
 Keep reads and writes separate (CQS). Treat **audit**, **code changes**, and **external search-engine submission** as three independent authorizations based on what the user asked:
 
-- **Audit (read-only):** Inspect the codebase and live HTTP endpoints (Steps 1 and 2, plus read-only checks against Steps 3 to 6). Make **no repo file edits and no external submissions**; return blockers, gaps, exact recommendations, and a submission checklist.
-- **Build / edit repo (only when asked to implement or fix):** Implement discovery fixes in the repo (Steps 3 to 5) and verify the changed endpoints (Step 7). Do **not** submit URLs to external search consoles unless submission was also explicitly requested.
+- **Audit (read-only):** Inspect the codebase and live HTTP endpoints (Steps 1 and 2, plus read-only checks against Steps 3 to 6 and the [Technical hygiene checklist](reference.md#technical-hygiene-checklist)). Make **no repo file edits and no external submissions**; return blockers, gaps, exact recommendations, and a submission checklist.
+- **Build / edit repo (only when asked to implement or fix):** Implement in-scope discovery and [Technical hygiene checklist](reference.md#technical-hygiene-checklist) fixes in the repo (Steps 3 to 5) and verify the changed endpoints and touched hygiene checks (Step 7). Do **not** submit URLs to external search consoles unless submission was also explicitly requested.
 - **Submit externally (only when explicitly asked to submit):** Use **existing** verified properties/proofs (and already-configured IndexNow) to submit sitemaps or URLs in Google Search Console, Bing Webmaster Tools, and Brave Search (Step 6), without editing repo files or changing DNS/account links. Adding new DNS records, publishing verification tags/files in the repo, enabling IndexNow, or linking Bing to Search Console each require separate explicit authorization.
 
 A user may explicitly combine authorizations (for example "audit and fix" or "fix and submit"); perform only what was requested.
@@ -44,7 +44,12 @@ A user may explicitly combine authorizations (for example "audit and fix" or "fi
 2. **Validate response status and format:** Check HTTP status codes, `Content-Type`, and body structure (confirm `/llms.txt` and `/llms-full.txt` return Markdown or plain text rather than a catch-all SPA `200` HTML shell, and `/sitemap.xml` returns valid XML).
 3. **Check for WAF or bot-challenge blocks:** Inspect headers and bodies for Cloudflare Bot Fight, Vercel Attack Challenge, or similar middleware (for example HTTP `403` or `429`, `x-vercel-mitigated: challenge`, or challenge HTML returned on `/robots.txt`, `/sitemap.xml`, or `/llms.txt`). **Never try to bypass a challenge.** Record it as a top-priority blocker so the site owner can exempt public discovery routes or allow verified crawlers.
 4. **Check SSR truth without JS:** Confirm headlines, core answers, pricing/plan limits, canonical links, and JSON-LD render in server HTML without waiting on client auth gates or hydration.
-5. **Check URL hygiene and logs:** Flag broken canonicals, redirect chains, soft-404s on removed URLs, dead/retired URLs still linked, and inspect server logs for AI crawler activity when logs are available.
+5. **Check URL hygiene, internal link graph, Core Web Vitals, images, and logs:**
+   - Flag broken canonicals, non-content tracking/sort/filter parameters (`?utm_`, `?sort=`, `?filter=`) that spawn duplicate indexable URLs instead of canonicalizing cleanly, pagination sequences (`?page=2`) whose distinct pages lack self-referencing canonicals ([Google pagination guidance](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)), redirect chains, soft-404s on removed URLs, and dead/retired URLs still linked.
+   - Check internal link graph health: orphan public pages (in `sitemap.xml` or routes with zero inbound internal links), internal links pointing to `3xx`/`4xx` URLs, priority revenue pages sitting deeper than 3 clicks from the homepage (practitioner heuristic), and any newly proposed evergreen slugs containing dates.
+   - Check [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) cleanly by separating **field data** (CrUX / RUM telemetry: LCP, INP, CLS) from **lab runs** (Lighthouse / PageSpeed lab: LCP, CLS, TBT; standard Lighthouse runs do not measure INP and lab scores alone cannot establish a field pass; [Chrome Web Vitals lab guidance](https://web.dev/articles/vitals#lab_tools_to_measure_core_web_vitals)). Mark `Not checked` **per unavailable metric**.
+   - Independently of performance telemetry, inspect public HTML/code for image hygiene (WebP/AVIF compression, explicit `width`/`height` or aspect ratio to reserve image space, descriptive filenames, descriptive `alt` on informative images, and `alt=""` on decorative images).
+   - Inspect server logs for AI crawler activity when logs are available.
 
 ### 3. Configure `robots.txt`, `sitemap.xml`, and bilingual routing (Audit: inspect; Build: edit)
 
@@ -73,12 +78,13 @@ Follow [llms.txt and llms-full.txt contract](reference.md#llmstxt-and-llms-fullt
    - When the product exposes an API, MCP server, or agent workflow, wire `/api/.../openapi.json` and optional `Accept: text/markdown` content negotiation. For MCP discovery, check actual target protocol and client support first (such as protocol-level `server/discover` and OAuth metadata, publishing a Server Card endpoint only where the target spec or client ecosystem defines and consumes it).
 4. **State Google provenance clearly ([Provenance](../rules/visibility.md#provenance)):** Google Search states it does not use `llms.txt` for Search, AI Overviews, and AI Mode, so `llms.txt` supplements rather than replaces SSR HTML, `robots.txt`, canonicals, and structured data.
 
-### 5. Wire and validate structured data (Audit: inspect; Build: edit)
+### 5. Wire structured data and in-scope technical hygiene (Audit: inspect; Build: edit)
 
-Follow [Structured data checklist](reference.md#structured-data-checklist):
+Follow [Structured data checklist](reference.md#structured-data-checklist) and [Technical hygiene checklist](reference.md#technical-hygiene-checklist):
 
 1. Emit JSON-LD matching visible server-rendered HTML (`Organization`, `WebSite`, `SoftwareApplication` or `Product` with real `Offer` pricing, `FAQPage`, `BreadcrumbList`).
 2. Follow [Fact safety](../rules/visibility.md#fact-safety): never emit fabricated ratings, review counts, accuracy claims, placeholder `sameAs` links, or personal social profiles forbidden by `docs/visibility.md`.
+3. In **Build** mode, fix in-scope technical hygiene defects discovered in Step 2 (canonical parameter handling while preserving distinct paginated pages, broken or redirecting internal links, orphan links, image dimensions and `alt` attributes, or Core Web Vitals bottlenecks).
 
 ### 6. Submit to Google, Bing, and Brave Search (explicit submit authorization only)
 
@@ -97,13 +103,14 @@ Run concrete checks on the changed or live target (no unrequested automated test
 - Effective `robots.txt` access verified per crawler for private paths, discovery files, and listed URLs.
 - Non-empty SSR HTML without JS containing H1, pricing, canonical, `hreflang`, and valid JSON-LD.
 - Expected HTTP behavior on retired or unknown paths (`404` or `410` for removed pages, `301`/`308` only for a true replacement, never a soft-404 `200`) and verified host protection matching each non-production/tenant host's purpose (auth for private hosts, crawlable `X-Robots-Tag: noindex` for public previews).
+- Any [Technical hygiene checklist](reference.md#technical-hygiene-checklist) items edited in Build mode verified directly (canonical behavior on non-content params vs distinct paginated pages, fixed internal links returning `200`, updated image dimensions and `alt` attributes, and field vs lab Core Web Vitals reported separately with `Not checked` per unavailable metric).
 - Existing repo typecheck, lint, or build checks pass when code was edited.
 
 ## Output
 
 Open with the [final report](../rules/writing-style.md#final-report) three-line header, then return:
 
-1. **Endpoint audit table:** `Surface | Status | Evidence | Action` covering `/robots.txt`, WAF/challenges, SSR HTML, canonicals/`hreflang`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, JSON-LD, and agent endpoints.
+1. **Endpoint audit table:** `Surface | Status | Evidence | Action` covering `/robots.txt`, WAF/challenges, SSR HTML, canonicals/`hreflang`/parameter hygiene, `/sitemap.xml`, internal link graph (orphans, `3xx`/`4xx` links, click depth), Core Web Vitals/image hygiene, `/llms.txt`, `/llms-full.txt`, JSON-LD, and agent endpoints.
 2. **Code changes made** (when in build mode), linked by path.
 3. **Search engine submission status:** For Google Search Console, Bing Webmaster Tools, and Brave Search, report **ownership verification** (`verified`, `needs separate verification setup`, `needs owner login`, `not checked`, or `does not apply` for Brave) separately from **submission / crawl-request outcome** (sitemap accepted/rejected, URL inspection result, IndexNow status, Brave refetch result, or `not submitted`).
 4. **Next handoff:** Point to [`/aeo-audit`](../aeo-audit/SKILL.md) to measure live AI visibility or [`/teardown-competitor-llms`](../teardown-competitor-llms/SKILL.md) to benchmark competitor `/llms.txt` files.
