@@ -32,6 +32,11 @@ skills/
     code-structure-examples.md # good vs bad shapes for code-structure.md
     planning.md          # grill first, Before/After change diagram, in-chat execution context
     user-experience.md   # every UI and UX rule (ux:*), React and UI, docs/design.md contract
+    ui-craft.md          # on-demand typography, translucent surfaces, and component micro-polish
+    mobile-web.md        # on-demand mobile web, PWA, and Tauri mobile WebView layout, gestures, haptics
+    animation-performance.md # on-demand motion frame budget, symptom table, and jank diagnostics
+    animation-vocabulary.md  # on-demand plain-English to animation-term glossary
+    visibility.md            # on-demand SEO, AEO, and GEO rules and per-repo docs/visibility.md profile contract
     writing-style.md     # plain language, asking the user, final report, Unslop
     testing.md           # how an accepted test is written
     shipping.md          # branch names, shipping rules, create tool, applicable checks and required CI
