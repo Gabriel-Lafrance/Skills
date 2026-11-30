@@ -1,5 +1,37 @@
 # Attribution
 
+The visibility skills (`write-seo-article`, `mine-gsc-queries`, `setup-ai-discovery`, `teardown-competitor-llms`, `aeo-audit`) and shared rule file (`skills/rules/visibility.md`) use original wording for this pack (checked on 2026-11-28), synthesizing public workflow notes from Andrei Saioc (`@asaio87`, GSC-linked SEO article workflow), Jake Ward (`@jakezward`, GSC custom RE2 regex filters), Hridoy Reh (`@hridoyreh`), Rubel (`@builtwithrubel`), and Ron Chumaceiro (`@ronchumaceiro`) on Brave/Bing submission, Jam (`@spreadjam`, DIY AEO checklist via `@vinikloppel`, vendor pitch omitted), Waqas (`@googlewaqas`, competitor `/llms.txt` teardown), and the community [`llmstxt.org`](https://llmstxt.org/) convention. Platform claims are checked against primary vendor documentation and unverified heuristics are labeled explicitly in `skills/rules/visibility.md`. No upstream skill text or tool pitch is vendored.
+
+The UI craft, mobile WebView, animation, prototyping, and UI stress-testing skills and rules are adapted from
+[emilkowalski/skills at 64eb3de](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c)
+(MIT, copyright 2026 Emil Kowalski), checked on 2026-11-28. The upstream
+[MIT license notice](third-party/emilkowalski-skills-LICENSE.txt) is retained
+under `third-party/`, bundled as [skills/rules/emilkowalski-skills-LICENSE.txt](skills/rules/emilkowalski-skills-LICENSE.txt),
+and shipped as `LICENSE.txt` inside each of the 9 adapted skill directories so
+standalone `npx skills` installs carry the notice.
+
+- **Adapted workflow skills (9):** `animate`, `choreograph`, `gestures`,
+  `review-animations`, `improve-animations`, `find-animation-opportunities`,
+  `remove-animations`, `prototype`, and `break-ui`. Skill text and supporting
+  references (`RECIPES.md`, `STANDARDS.md`, `AUDIT.md`, `PLAN-TEMPLATE.md`,
+  `PICKER.md`, `CATALOG.md`) are adapted to this pack's anatomy, review
+  contract (`Fix now` / `Follow-up` / `Optional nit`, stable IDs, no findings
+  cap, Sol 6.2 `xhigh` reviewer pin), stateless-by-default planning, delegation
+  rules, temporary scaffold cleanup, and no-unrequested-tests contract.
+- **Synthesized rules (`skills/rules/`):** `ui-craft.md` (non-overlapping UI
+  polish, typography, translucent surfaces, and component micro-interactions
+  from `emil-design-eng`, `apple-design`, and `ui-cheatsheet.md`),
+  `mobile-web.md` (`mobile-native` plus condensed platform-agnostic mobile
+  motion, gesture, scroll, and haptics principles from `animate-expo` tailored
+  for mobile web, PWAs, and Tauri mobile WebViews), `animation-performance.md`
+  (`animation-performance` plus list virtualization from
+  `performance-cheatsheet.md`), and `animation-vocabulary.md` (the 12-category
+  motion glossary).
+- **Not included:** `ask-emil` (covered by `ask-gabriel` and `AGENTS.md`),
+  `learn-taste` (covered by `ux:blend-edits` on `docs/design.md`),
+  `write-swift`, `ask-sonner`, `pick-ui-library`, and React Native / Expo APIs
+  from `animate-expo`.
+
 The formal verification skills and the verification upgrades are adapted from
 [pstack at b4a4f61](https://github.com/cursor/plugins/tree/b4a4f6151b8e77f8d71045f09f553a733cf0ed37/pstack)
 (MIT, copyright 2026 Lauren Tan), checked on 2026-11-16. The upstream
