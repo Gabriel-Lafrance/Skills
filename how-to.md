@@ -56,6 +56,7 @@ skills/
 evals/                   # behavioral evals for the rule text (see evals/behavioral/README.md)
 .github/
   scripts/               # check-pack.sh (CI), build-readme-skills.sh, set-version.sh
+scripts/                 # user install: install.sh and install.ps1; addons.txt lists skills used from other packs
 LICENSE
 README.md                # install + user-facing catalog (skills table is generated)
 how-to.md                # this file
@@ -187,6 +188,8 @@ npx skills@latest update -g -y
 ```
 
 Use `-a claude` or `-a cursor` alone when you only need one harness.
+
+From a clone, [`scripts/install.sh`](./scripts/install.sh) (or `scripts/install.ps1` on Windows) runs that `add --all` line. `--with-addons` (or `-WithAddons`) then installs each line of [`scripts/addons.txt`](./scripts/addons.txt): skills Gabriel uses from other packs, always from upstream, never vendored into `skills/`. Keep the README add-ons table and `addons.txt` in step, and check a new pick's folder name against `skills/` first: the CLI installs by folder name and overwrites a collision. Add-ons do not ship in the marketplace plugins, which carry only this repo.
 
 After you push, `npx skills` users refresh with `update`. The skills.sh on-ramp is [`setup-gabriel-skills`](https://skills.sh/gabriel-lafrance/skills/setup-gabriel-skills). While developing the pack itself, list from the repo root with `npx skills@latest add . --list`.
 
