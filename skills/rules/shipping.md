@@ -34,7 +34,7 @@ Any agent that cuts a branch or creates or updates a GitHub pull request follows
 - A new branch is a standalone ref that never tracks a protected branch (`origin/dev`, `origin/main`, `origin/master`). Push only `HEAD:refs/heads/<new-branch>`. Steps: [Branch and push](#3-branch-and-push).
 - Body: the [body template](shipping-templates.md#body-template), ending with the [blast radius and merge danger assessment](shipping-templates.md#blast-radius-and-merge-danger). When [`/verification`](../verification/SKILL.md) ran, summarize its handoff under Notes.
 - Use only a real ticket. Use `/write-ticket` when the work belongs on a tracker.
-- Before a push that opens or updates a PR, pass the [review loop gate](#review-loop-gate) (code changes) and the [CI mirror](#ci-mirror).
+- Before a push that opens or updates a PR, pass the [CI mirror](#ci-mirror). Draft pushes run no review loop; the [review loop gate](#review-loop-gate) waits for ready-for-review or a merge into `main`.
 
 ## Create or update the PR
 
@@ -65,12 +65,16 @@ A user request such as "implement all children and open stacked PRs" authorizes 
 
 ## Review loop gate
 
-Every code change reaches `main` through a review loop. Before a push that
-opens or updates a PR with code changes, run [`/review-loop`](../review-loop/SKILL.md)
-on the branch diff against the PR base, with the current owner's correction
-authority. Push only after it ends clean; otherwise report its open findings
-and stop. Before a merge into `main`, confirm a review loop covers the current
-head; if not, run it first. Merging still needs the user's approval.
+Every code change reaches `main` through a review loop, run once at the end,
+never on draft pushes. Opening or updating a draft PR needs only the
+[CI mirror](#ci-mirror). When the user marks the PR ready for review or asks
+to merge into `main`, ask whether to run [`/review-loop`](../review-loop/SKILL.md)
+and how many rounds (three by default under the
+[review budget](../review/contract.md#review-budget)); never start it unasked.
+Run it on the branch diff against the PR base with the current owner's
+correction authority, push its fixes after it ends, and report open findings.
+Before a merge into `main`, confirm a review loop covers the current head; if
+not, ask the user to run one. Merging still needs the user's approval.
 
 - **Code changes** are any edits to tracked files: code, config, tests, docs
   and instructions.
@@ -131,7 +135,7 @@ The same trap exists for `main` and `master`.
    From a remote ref, add `--no-track` to `git switch -c` or `git checkout -b`. Never `git branch --set-upstream-to` a protected branch or the default branch. End on the new branch: `git branch --show-current` prints `<new-branch>`.
 
    Reuse a local branch only when it already holds the intended commits and its upstream is unset or `origin/<new-branch>`; run `git branch --unset-upstream` on a protected upstream before any push. If the current branch is `dev`, `main`, or `master`, create the standalone branch before any commit. Rename only a disposable local branch that holds the intended commits, and only when upstream stays unset or `origin/<new-branch>`.
-4. Before pushing code changes, pass the [review loop gate](#review-loop-gate).
+4. Before pushing code changes, pass the [CI mirror](#ci-mirror). The [review loop gate](#review-loop-gate) waits for ready-for-review or a merge into `main`.
 5. Unless the user asked for local-only work, check that `git rev-parse --abbrev-ref --symbolic-full-name @{upstream}` is unset or `origin/<new-branch>`. If it is `origin/dev`, `origin/main`, or `origin/master`, stop. Then push the new name only:
 
    ```bash

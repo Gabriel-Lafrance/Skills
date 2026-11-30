@@ -159,17 +159,29 @@ Add the first four rows to the PR extras table in the [review output](#review-ou
 
 ## Review budget
 
-Repeated review/remediation uses a default budget of **five review rounds** per outcome. The initial review and each remediation or full-rescan count as a round; parallel Standards/Spec passes on one pinned result are one round. Carry consumed rounds through handoffs, resume, and nested skills. Bound transport retries of the same request; they buy no round, and errors or timeouts never count as a successful review.
+A review loop starts only when the user asks for one; no skill, gate, brief, schedule, or standing rule starts it on its own. The user's number is the budget: run that many rounds, or fewer when clean. With no number, the budget is **three rounds**. The initial review and each remediation or full-rescan count as a round; parallel Standards/Spec passes or parallel reviewers on one pinned result are one round. Carry consumed rounds through handoffs, resume, scheduled runs, and nested skills. Bound transport retries of the same request; they buy no round, and errors or timeouts never count as a successful review.
 
 After fixes, review only named findings, direct regressions, and new surface under [follow-up partition](#follow-up-partition-pr). Never restart a broad hunt per small correction or add duplicate reviewers.
 
 Stop clean when required findings are resolved or waived by the user and required acceptance checks pass. Follow-ups and nits buy no rounds. A nit is a non-material preference without a violated requirement. Stop at an evidenced impasse or when the budget ends.
 
+### Scope fence
+
+The bar is legacy parity plus the ticket's acceptance criteria, not every theoretical crash interleaving. Fix only findings inside the ticket's scope. A finding in another subsystem, or one whose fix redesigns a neighbouring system, becomes a follow-up note or ticket, never code in this diff; push back with that reason instead of accepting it.
+
+### Stop and rethink
+
+Stop dispatching rounds and report, even mid-budget, when the diff passes about 5,000 changed lines, a migration appears that the ticket did not plan, the diff touches a path the brief forbids, or blocker counts do not fall across three consecutive rounds. Name the trigger, rounds used, diff size, new migrations and open IDs. Resume only on the user's decision.
+
+### Round count
+
 At exhaustion, stalled dispute, or blocked authority, report rounds used, unresolved IDs and evidence, competing reasoning, missing checks and the next decision. Never manufacture approval or call required findings resolved.
 
-When the five rounds end with required findings or acceptance checks unresolved, end that report with a choice under [Asking the user](../rules/writing-style.md#asking-the-user): stop with the unresolved handoff, or continue for **at most three additional review rounds**. Name the correction or new evidence to check, the rounds requested (one to three), and the stop condition. Wait for the user's choice before dispatching more work; continuation is never automatic. One extension per outcome, for a default maximum of eight rounds; carry its authorization with the consumed rounds. At the extended limit hand back without offering another extension. Nits, repeated unchanged objections, and a desire for approval never justify more rounds. A user's explicit budget or hard cap wins; extending it requires the user's decision.
+When the default three rounds end with required findings or acceptance checks unresolved, end that report with a choice under [Asking the user](../rules/writing-style.md#asking-the-user): stop with the unresolved handoff, or continue to round five. After round five, the user names how many more rounds, if any. Name the correction or new evidence to check and the stop condition. Wait for the user's choice; continuation is never automatic.
 
-This budget applies to `/review-loop` and repeated build remediation. It adds no loop to a standalone review, changes no gate order, and grants no fix, comment, push or merge authority.
+Nothing raises the count on its own: not "until clean", a parent brief, a scheduled resume, or a standing rule. Never schedule a resume past the user's number or a stop trigger. Nits, repeated unchanged objections, and a desire for approval never justify more rounds.
+
+This budget applies to `/review-loop` and repeated build remediation. It adds no loop to a standalone review or a build's single review gate, changes no gate order, and grants no fix, comment, push or merge authority.
 
 ## Evidence bar
 

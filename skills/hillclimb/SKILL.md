@@ -72,8 +72,8 @@ single agent.
 
 When the user asks for a council on a rated variant, use [council](../council/SKILL.md) for the
 reviewer slot: its assessment panel rates round 0 and its rerating panel rates
-every later round. Skip the council's [challenger](../council/challenger.md) in every round: `/review-loop`
-runs once on the final diff before any PR push. The parent
+every later round. Skip the council's [challenger](../council/challenger.md) in every round: a `/review-loop`
+runs only under the [review loop gate](../rules/shipping.md#review-loop-gate). The parent
 gives each read-only member the same `/verification` evidence and adjudicates
 the panel's findings. Council replaces the single reviewer, not the implementer
 or evidence owner.
@@ -87,7 +87,7 @@ finding set and records its bounded diff and checks; a delegated implementer
 does not gather evidence or dispatch another loop. No scoped edits while review runs.
 
 Budget: the shared [review budget](../review/contract.md#review-budget),
-where a user's explicit budget or hard cap wins. Hillclimb differences: charge
+where the user's round count wins. Hillclimb differences: charge
 a round at dispatch, including dropped changes and failed or replaced review
 attempts. One implementation batch belongs to the current round; restarting or
 replacing it consumes another round. Reserve a remaining round to review a
@@ -172,9 +172,9 @@ retries, resume and rejected changes.
    (kept, fixed, dropped), stable unresolved findings,
    comparable evidence, limitations, remaining candidate changes and next
    decision. Never claim a perfect/pristine pass because the budget ended.
-7. **Review loop before any PR push.** Before any push, including one the
-   user asks for mid-run, pass the [review loop gate](../rules/shipping.md#review-loop-gate)
-   on the final diff with this run's correction authority. The pre-push review
-   loop has its own round budget. Pushing still needs
+7. **Before any push.** Before any push, including one the user asks for
+   mid-run, pass the [CI mirror](../rules/shipping.md#ci-mirror). A
+   `/review-loop` runs only under the [review loop gate](../rules/shipping.md#review-loop-gate),
+   when the user asks, with its own round count. Pushing still needs
    [shipping authorization](../rules/shipping.md); never merge or deploy
    automatically.
