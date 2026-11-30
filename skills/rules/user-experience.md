@@ -4,6 +4,8 @@
 
 `ux:user-facing`. Apply these rules to screens, components, styling, visible copy, client interaction, and any string a person reads (including locale files), even when `docs/design.md` is silent, while investigating, preparing tickets, building, and reviewing touched user flows. Backend-only work with no changed user interaction gets no UX section or design questions. When implementing, make UI that contradicts `docs/design.md` match the file.
 
+Open on demand: [ui-craft.md](ui-craft.md) (typography, translucent surfaces, micro-polish), [mobile-web.md](mobile-web.md) (mobile web, PWAs, Tauri mobile WebViews), [animation-performance.md](animation-performance.md) (frame budget, jank), [animation-vocabulary.md](animation-vocabulary.md) (motion terms).
+
 ## Action and continuation
 
 `ux:action-and-continuation`. Before choosing controls, name the user's goal, what the product already knows at the entry point, the primary action and why it belongs, its result, and the next useful step. Follow the touched path until you know the user can finish.
