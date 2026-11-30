@@ -1,0 +1,9 @@
+# Skills I use from other packs (add-ons).
+# One per line: <skill-name> <owner/repo>
+# Installed from upstream, never vendored into this pack:
+#   ./scripts/install.sh --with-addons
+#   ./scripts/install.ps1 -WithAddons
+# Before adding a pick, check its folder name does not collide with a pack
+# skill in skills/ or with another installed skill. The skills CLI installs
+# by folder name and overwrites what is there.
+draw-icons ronykax/skills
