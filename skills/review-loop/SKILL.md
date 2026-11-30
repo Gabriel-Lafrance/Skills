@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Use when the user asks for repeated review and correction rounds on a branch or PR, five rounds by default. A single pass goes to review.
+description: Use only when the user asks for repeated review and correction rounds on a branch or PR, with their round count or three by default. Never starts on its own. A single pass goes to review.
 category: Code
 ---
 
@@ -13,8 +13,8 @@ Keep the budget and backlog in the
    Read [review budget](../review/contract.md#review-budget),
    [review](../review/SKILL.md), and
    [execution remediation](../rules/execution.md#remediation).
-2. Reuse the parent's context and consumed rounds, or establish the default
-   budget. Select a reviewer under
+2. Reuse the parent's context and consumed rounds, or take the user's round
+   count (three when none). Select a reviewer under
    [main-context.md](../rules/main-context.md#subagent-roles) and follow its
    [delegation lifecycle](../rules/main-context.md#delegation-lifecycle).
    Reviewers use the [review affinity](../rules/main-context.md#task-affinity)
@@ -23,7 +23,10 @@ Keep the budget and backlog in the
 3. Run the applicable review mode on a fixed scope. Keep stable IDs and evidence;
    return findings to the one owner. PR comments retain `/review`'s publish gate.
 4. Triage findings and severity under [remediation](../rules/execution.md#remediation).
-   Fix only required findings within authority. Recheck affected acceptance,
-   then review the fixes and new surface.
-5. Apply the review budget after every round. Include resolved, rejected and
+   Fix only required findings within authority and the
+   [scope fence](../review/contract.md#scope-fence); push back on the rest.
+   Recheck affected acceptance, then review the fixes and new surface.
+5. After every round, apply the review budget,
+   [stop triggers](../review/contract.md#stop-and-rethink) and
+   [round count](../review/contract.md#round-count). Include resolved, rejected and
    deferred IDs in the report.
