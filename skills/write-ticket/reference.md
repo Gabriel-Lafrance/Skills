@@ -77,7 +77,7 @@ A coding agent can implement from this body alone. For split work, the parent us
 - [ ] <overall observable acceptance>
 
 ## Tests
-- <e2e, integration, or unit; entry and what it proves>: proposed | accepted | refused
+- <headless e2e (default, programmatic interface + digital twins + repeatable artifact), UI e2e (UI behavior or no programmatic surface), or explicit pre-code TDD; never post-hoc unit tests; entry and what it proves>: proposed | accepted | refused
 - Decision source: <user instruction or recorded decision link; required for accepted/refused>
 or `none: no tests specified`
 ````
@@ -166,7 +166,7 @@ render(account: AuthorizedAccount): Promise<CsvDownload>;
 - [ ] The existing route returns the agreed CSV attachment for allowed accounts and preserves 403 for denied accounts.
 
 ## Tests
-- Integration through `render`: empty report and denial before row access, proposed (awaiting user decision).
+- Headless E2E through `downloadReport`: empty report header and 403 denial before row access, with repeatable artifact, proposed (awaiting user decision).
 
 ## Diagram
 

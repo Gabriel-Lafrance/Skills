@@ -30,13 +30,13 @@ The user asks for the fix.
 `task` runs with the investigation as context.
 
 1. **Grill.** Kind is Bug, so no new seam and no areas of modularity question ([Scale to the work](../strong-foundation.md#scale-to-the-work)). The fix belongs where the key is made: one key per order, created when the order is created. The rejected rival is disabling the Pay button, which is only UI feedback ([Authority](../code-structure.md#authority)).
-2. **Test.** `/verification` proposes one: two `makeUserPay` calls for one order from `useCheckout` create one charge. The user replies `tests 1`, and `/verification` writes it and confirms it fails on the pre-fix code.
+2. **Test.** Because the bug is in the client checkout submit path (the server already honors a fixed retry key), `/verification` drives a UI E2E double-click through checkout against the Stripe digital twin with a repeatable artifact and proposes one E2E test: double-clicking checkout for one order creates one charge in the twin log. The user replies `tests 1`, and `/verification` writes it and confirms it fails on the pre-fix code.
 
 ## 4. Review and ship
 
 `/review` checks safe to retry (Idempotency): a double submit must not duplicate the charge. Missing, it is a blocker. When the user replies `ship` to the [ship offer](../../task/reference.md#ship-offer): branch `bug/IN-61-fix-double-charge`, then the PR title and body for approval.
 
-[Verification scope](../execution.md#verification-scope) starts with the reproduced double-submit path, the accepted regression, and relevant existing payment tests and lint/type checks. Money and retry behavior are touched, so inspect shared callers and broaden to relevant integration checks.
+[Verification scope](../execution.md#verification-scope) starts with the reproduced client double-submit path against the Stripe digital twin, the accepted E2E regression, and relevant existing payment tests and lint/type checks. Money and retry behavior are touched, so inspect shared callers and broaden to relevant E2E checks.
 
 ## If a step is skipped
 

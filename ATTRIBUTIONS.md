@@ -32,9 +32,12 @@ standalone `npx skills` installs carry the notice.
   `write-swift`, `ask-sonner`, `pick-ui-library`, and React Native / Expo APIs
   from `animate-expo`.
 
+The headless E2E verification rule (proving it works is the bottleneck, never writing unit tests after code, driving complex features through a programmatic interface rather than UI, replacing external services with local digital-twin servers via base-URL swaps, and producing a verifiable, repeatable artifact at the end of every E2E run) uses original wording informed by Vox (`@Voxyz_ai`, [post](https://x.com/Voxyz_ai/status/2128111953633566855), checked on 2026-12-02), reconciled with this pack's test-consent rules and the `pstack` verification and behavior-testing skills below.
+
 The formal verification skills and the verification upgrades are adapted from
 [pstack at b4a4f61](https://github.com/cursor/plugins/tree/b4a4f6151b8e77f8d71045f09f553a733cf0ed37/pstack)
-(MIT, copyright 2026 Lauren Tan), checked on 2026-11-16. The upstream
+and [backnotprop/pstack at 940b566](https://github.com/backnotprop/pstack/tree/940b566aa2e4443507342e225640a2c7bc4f0377)
+(MIT, copyright 2026 Lauren Tan), checked on 2026-11-16 and 2026-12-02. The upstream
 [MIT license notice](skills/statechart/LICENSE.txt) ships with the engine.
 
 - `statechart`: the TLA+ checking and chart process, its report and render
@@ -48,13 +51,16 @@ The formal verification skills and the verification upgrades are adapted from
   `maintain-formal-verification-skill`: adapted with light edits. Generated
   project skills land in the skill root the target repo already uses instead
   of upstream's fixed `.cursor/skills/` path.
-- `verification`: proof standards, the recipe, the per-feature map, and the
-  maintenance pass now cite the same pinned upstream
-  (`create-verification-skill`, `maintain-verification-skill`,
-  `principle-prove-it-works`) in place of the earlier mirror links. The
-  feature map lives at `docs/verification/features/` in the app instead of
-  inside a generated skill, and maintenance corrections stay behind this
-  pack's recipe-write consent.
+- `verification` and `skills/rules/testing.md`: proof standards, the recipe,
+  the per-feature map, the maintenance pass, the two-edit behavior-testing rule,
+  and the test-first (TDD) exception are reconciled from `create-verification-skill`,
+  `maintain-verification-skill`, `principle-prove-it-works`,
+  `principle-test-behavior-not-implementation`, `tdd`, and
+  `docs/guide/06-verify-and-ship.md`. The feature map lives at
+  `docs/verification/features/` in the app instead of inside a generated skill,
+  maintenance corrections stay behind this pack's recipe-write consent, and
+  test-first (TDD) requires explicit pre-code user request or acceptance so it
+  never conflicts with the ban on post-hoc unit tests or `no-unrequested-tests.md`.
 
 PR lifecycle and harness refinements use original wording informed by
 [t3dotgg/tstack at 7de017b](https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills),

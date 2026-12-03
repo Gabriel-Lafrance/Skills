@@ -20,10 +20,10 @@ Orchestrate one verifiable outcome end to end.
 2. Run the [lifecycle](reference.md#lifecycle) in this order:
    1. Reuse the ready ticket lock; grill only unresolved consequential choices.
    2. Plan.
-   3. Implement. Apply [code-quality.md](../rules/code-quality.md) and [code-structure.md](../rules/code-structure.md) before every slice, and [user-experience.md](../rules/user-experience.md) before every user-facing slice.
+   3. Implement. If the user explicitly requested TDD or accepted a failing test before code, run `/verification` first to write and confirm the failing test ([test-first exception](../rules/testing.md#test-first-exception)). Apply [code-quality.md](../rules/code-quality.md) and [code-structure.md](../rules/code-structure.md) before every slice, and [user-experience.md](../rules/user-experience.md) before every user-facing slice.
    4. Gate: pick checks under [verification scope](../rules/execution.md#verification-scope). Localized low-risk work gets focused checks and a diff review here. Substantial or high-risk work, or a request for it, gets independent `/verification` and `/review` agents together; judge their handoffs here.
    5. [Fix mode](reference.md#fix-mode-review-remediation-only), as needed.
-3. Write no tests: [no unrequested tests](../rules/no-unrequested-tests.md).
+3. Write no tests, and never write unit tests after code: [no unrequested tests](../rules/no-unrequested-tests.md).
 4. Announce completion.
 
 ### If a parent already owns the ticket, branch, and PR
