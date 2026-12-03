@@ -4,8 +4,8 @@
 
 After the harness's own tools ([harness first](../rules/tooling.md#harness-first-discovery)), use in this order:
 
-1. The repo's own end-to-end harness (Playwright, Cypress, a PTY or expect script, a seed command).
-2. A scratch Playwright script run with `npx` from the OS temp directory. Add no dependency to the app. Use the project's browser installation when available; if a required browser cannot be installed safely, report the check as inconclusive.
+1. **Programmatic headless E2E and twins:** the repo's headless E2E harness, API/RPC/CLI control commands, PTY/expect scripts, seed commands, and local [digital twins](../rules/testing.md#digital-twins) via base-URL swaps.
+2. **UI E2E ([proof standards](doctrine.md#proof-standards): UI-specific claims or flows with no programmatic surface):** repo Playwright/Cypress, or a scratch `npx` Playwright script from OS temp (no added dependency; report inconclusive if the browser cannot install safely).
 
 Convex apps: drive functions with `npx convex run` against the dev deployment and read `npx convex logs`. Convex MCP is allowed during a `/verification` run ([Verify terminals first](../rules/tooling.md#verify-terminals-first) lists this exception).
 
@@ -19,7 +19,7 @@ Select suites under [verification scope](../rules/execution.md#verification-scop
 
 ## Ways to verify
 
-Pick the moves that establish the bounded claim; unrelated layers stay unrun.
+Pick the moves that establish the bounded claim; unrelated layers stay unrun. Follow [proof standards](doctrine.md#proof-standards): prefer headless E2E with [digital twins](../rules/testing.md#digital-twins) and a [repeatable artifact](../rules/testing.md#repeatable-artifact); use UI moves only for UI-specific claims or flows with no programmatic surface.
 
 ### You added or changed UI
 
@@ -54,14 +54,15 @@ Pick the moves that establish the bounded claim; unrelated layers stay unrun.
 ### You added or changed a worker, queue consumer, cron, or scheduled job
 
 - Trigger it now (CLI, admin trigger, `npx convex run`, one tick of the dev scheduler) instead of waiting for the schedule.
-- Confirm the side effect (row, email in the catcher, file, sandbox call) and one run in the log.
+- Confirm the side effect (row, digital-twin request log, email in the catcher, file, sandbox call) and one run in the log.
 - Feed it a failing input: it retries or dead-letters as designed, with no duplicate effect.
 - Start two runs close together when overlap is possible: nothing is processed twice.
 - Read the registered schedule string or config against the intent.
 
 ### You added or changed a webhook or integration
 
-- Replay a sample payload through the provider's CLI or a saved fixture to the local endpoint.
+- Point the app at a local [digital twin](../rules/testing.md#digital-twins) via base-URL swap, drive the feature end to end, and assert outgoing calls and app state.
+- Replay a signed sample webhook payload from the twin, provider CLI, or fixture to the local endpoint.
 - Send a bad signature: rejected.
 - Deliver the same event twice: one effect.
 
@@ -129,7 +130,7 @@ for (const control of await controls.all()) {
 
 ## Recipe template
 
-Written or edited only after the user says yes. Every section comes from what a run actually did; no placeholders.
+Written or edited only after the user says yes. Every section comes from what a run actually did; no placeholders, and keep pack-relative links out of the copied template. Drive follows [proof standards](doctrine.md#proof-standards) and Evidence follows [repeatable artifact](../rules/testing.md#repeatable-artifact).
 
 ```markdown
 # Verification
@@ -137,25 +138,25 @@ Written or edited only after the user says yes. Every section comes from what a 
 How an agent launches, drives, and checks this app.
 
 ## Launch
-- Command, ports, env vars, seed data, sign-in for the test user
+- Command, ports, env vars, seed data, sign-in, and digital-twin base-URL overrides (when external services exist)
 - Starts usable from an empty data dir, migrations and seed included
 - Ready when: <usable signal on the driven path, not just a port answering>
 
 ## Doctor
-- One read-only check: process up, right build, port is ours, sign-in works
+- One read-only check: process and twins up, app effectively routes external calls to twins, right build, ports ours, sign-in works
 
 ## Tests
-- Commands for every distinct repository suite, working directories, required local services, and safe test data
+- Commands per suite (headless E2E first), working dirs, local services/twins, safe data
 
 ## Drive
-- UI: <browser tool or harness, stable selectors (labels, test ids, routes)>
-- Backend: <curl base URL and auth, CLI commands, job triggers>
+- Headless E2E (default): <API/RPC base URL and auth, control CLI, job/webhook triggers, twin logs>
+- UI (UI-specific claims or flows with no programmatic surface): <browser tool or harness, stable selectors (labels, test ids, routes)>
 
 ## Evidence
-- What to capture and where (outside the repo)
+- Repeatable artifact bundle outside the repo: exact rerun command, pinned rev/diff, replay inputs (seed, driver, twin routes), captured requests/outputs, storage state, twin logs, UI traces when driven, and verdict
 
 ## Cleanup
-- What to stop and reset. Evidence stays
+- Stop app processes and twins; remove runtime residue. Artifact bundle and replay inputs stay
 
 ## Features
 - [<Feature>](./verification/features/<feature>.md): <one line: what it covers>
@@ -192,10 +193,10 @@ List each edit as a bullet with the reason. The report's **Next** line offers th
 
 The numbered workflow lives in [SKILL.md](SKILL.md#maintenance-pass). This is the fine print for its live pass.
 
-Follow the recipe's own launch model: one long-lived instance driven serially for servers and UIs, or a fresh isolated session per drive for short-lived CLIs. Hold three invariants the whole pass, whatever fails:
+Follow the recipe's own launch model, checked against [proof standards](doctrine.md#proof-standards) before driving (flagging legacy UI-click backend steps, missing twin routing, or missing artifact steps as drift): one long-lived instance driven serially for servers and UIs, or a fresh isolated session per drive for short-lived CLIs. Hold three invariants the whole pass, whatever fails:
 
-1. Never drive an instance you have not health-checked since it last did something surprising: doctor before the first drive, on each fresh session where sessions are the unit, and after any failed drive. When doctor cannot see the failure (a wedged UI state on a healthy process), reset to a known state or relaunch rather than hoping.
-2. Evidence captured so far survives every cleanup, checked at its named location, not assumed.
+1. Never drive an instance you have not health-checked since it last did something surprising: doctor before the first drive (including effective digital-twin routing when twins apply), on each fresh session where sessions are the unit, and after any failed drive. When doctor cannot see the failure (a wedged UI state on a healthy process), reset to a known state or relaunch rather than hoping.
+2. The repeatable artifact bundle and replay inputs captured so far survive every cleanup, checked at their named outside-repo location, not assumed.
 3. Nothing a drive started outlives that drive's usefulness: clean failed-iteration residue whether the session is stuck, exited, or shared. On a shared instance, clean the residue, not the instance.
 
 A doctor failure caused by recipe drift is drift: fix it in the correction list and retry once, restarting only what the fix invalidated, before calling the pass blocked. An unreachable feature stays `inconclusive` under [outcomes](doctrine.md#outcomes), never a pass by another name; its evidence is the concrete prerequisite (auth, entitlement, OS, external state) and the route attempted. If the map omits that prerequisite, that omission is drift. A harness fix follows the helpers rule: scripts executable, invocation written in the recipe. Final teardown happens after the last drive, re-proofs included; evidence stays.
@@ -218,8 +219,9 @@ Use stable check IDs and acceptance mappings from [handoffs and evidence](../rul
 - **Target:** <pinned revision and diff identity; check IDs and acceptance mapping>
 - **Reused evidence:** <check, relevant unchanged code/context and source, or none>
 - **Not run:** <unselected scope and why; never described as passing>
-- **Environment:** <local or preview URL, build identity>
-- **Resources and cleanup:** <owned processes/data, cleanup completed or remaining>
+- **Environment:** <local or preview URL, build identity, digital twins and base-URL overrides if any>
+- **Artifact:** <outside-repo bundle path, replay inputs, and exact repeatable rerun command, verified after cleanup>
+- **Resources and cleanup:** <owned processes/twins/data, cleanup completed or remaining>
 - **Live layers not exercised:** <layers the change did not touch, in one line>
 - **Failed:** <each with the smallest repro, or none>
 - **Tests worth keeping:** <the [proposal](../rules/testing.md#proposal), tests written with file and command, or none>

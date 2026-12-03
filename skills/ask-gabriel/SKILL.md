@@ -39,7 +39,7 @@ These paths are not skills:
 | Merge main into a branch, update a branch, or otherwise sync Git without requesting behavior changes | [Git sync only](../rules/execution.md#git-sync-only); stop after a clean sync |
 | Ship a branch or pull request | [shipping.md](../rules/shipping.md) |
 | Choose browser or other tools | [Harness-first discovery](../rules/tooling.md#harness-first-discovery) |
-| Write or add tests | `/verification` proposes "Tests worth keeping" in its report; reply `tests 1`, or say yes when `/review` recommends a test ([no unrequested tests](../rules/no-unrequested-tests.md)) |
+| Write or add tests | Never write unit tests after code. `/verification` proves features with headless E2E (programmatic interface, digital twins for external services, verifiable repeatable artifact) and proposes E2E "Tests worth keeping"; reply `tests 1`, or say yes when `/review` recommends one. Test-first (TDD) applies only before writing code when explicitly requested ([no unrequested tests](../rules/no-unrequested-tests.md), [testing.md](../rules/testing.md)) |
 
 ## Process
 
