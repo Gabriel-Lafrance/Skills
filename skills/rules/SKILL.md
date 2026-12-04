@@ -22,4 +22,3 @@ Never recommend `/rules`.
 - [visibility.md](visibility.md): shared SEO, AEO, and GEO rules, per-repo `docs/visibility.md` product profile contract, fact safety, bilingual parity, and provenance labels
 - [dev-server-logs.md](dev-server-logs.md): accessible service output, OS-aware log-only viewers, remote fallback, visibility evidence and lifecycle
 - [pr-lifecycle.md](pr-lifecycle.md): parent-owned watching, latest-head readiness, cleanup and intent-aware takeover
-- [journeys/](journeys/new-feature.md): one file per journey, listed in [`/ask-gabriel`](../ask-gabriel/SKILL.md#journeys), each following one piece of billing work through the skills and rules
