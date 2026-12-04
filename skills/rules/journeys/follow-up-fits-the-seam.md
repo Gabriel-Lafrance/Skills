@@ -34,7 +34,7 @@ The Locked in message says which seam this extends and names the public entry: `
 
 ## 3. Build and test
 
-`/task` builds it. `/verification` proposes one test: a PayPal payment through `makeUserPay` creates one charge with the PayPal adapter. The user replies `tests 1` and `/verification` writes it.
+`/task` builds it. `/verification` proves it headlessly against a PayPal digital twin with a repeatable artifact and proposes one headless E2E test: a PayPal payment through the checkout endpoint creates one charge in the PayPal twin. The user replies `tests 1` and `/verification` writes it.
 
 The whole diff:
 

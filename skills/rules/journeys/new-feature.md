@@ -68,7 +68,7 @@ The user says "build IN-42": open `task/SKILL.md`.
 
 1. **Grill.** The ticket settled the foundation, so no new areas question. The Locked in message names the public entry: `billing.makeUserPay`.
 2. **Plan and slices.** Slice 1 builds the service and the seam. Slice 2 wires checkout to `makeUserPay`. Before each slice, open [keep-it-simple.md](../keep-it-simple.md): one registry object, no provider factory, no currency seam.
-3. **Tests.** After verifying, `/verification` lists "Tests worth keeping": 1. end to end, a customer pays once; 2. integration, `makeUserPay` denies a caller who does not own the order. The user replies `tests 1 2` and `/verification` writes both.
+3. **Tests.** After headless E2E verification against a Stripe [digital twin](../testing.md#digital-twins) (producing a repeatable artifact outside the repo), `/verification` lists "Tests worth keeping" (never post-hoc unit tests): 1. headless E2E, a customer pays once through the checkout API with one charge recorded in the Stripe twin; 2. headless E2E, the payment endpoint denies a caller who does not own the order with zero twin calls. The user replies `tests 1 2` and `/verification` writes both.
 
 ```text
 services/billing/

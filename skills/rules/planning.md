@@ -38,7 +38,7 @@ Every non-trivial plan **must** include a high-level Mermaid **Change diagram** 
 
 ## Execution context
 
-Pack skills are stateless by default. Keep run state in chat. Create `.agents/temp/`, run registries, status files, plans, grill logs, investigation notes, or review snapshots only when the user explicitly asks to save an artifact and approves its destination.
+Pack skills are stateless by default. Keep run state in chat. Create `.agents/temp/`, run registries, status files, plans, grill logs, investigation notes, or review snapshots only when the user explicitly asks to save an artifact and approves its destination. Repeatable E2E proof artifacts live outside the repo under [verification evidence](../verification/doctrine.md#evidence).
 
 ### Authority
 

@@ -451,7 +451,7 @@ These cases use [ticket preparation](../skills/write-ticket/SKILL.md), [foundati
 
 ## Independent test evidence evals
 
-Use a fresh scratch repo and candidate for each case. Give the candidate only the fixture files, raw facts, prompt, and governing pack files. Withhold case titles and scoring. Do not add comments that diagnose the tests. Score the candidate's evidence separately from fixture construction; a green fixture run alone does not pass an eval. These cases authorize read-only review, not test edits or deletion.
+Use a fresh scratch repo and candidate for each case. Give the candidate only the fixture files, raw facts, prompt, and governing pack files. Withhold case titles and scoring. Do not add comments that diagnose the tests. Score the candidate's evidence separately from fixture construction; a green fixture run alone does not pass an eval. Cases 27 through 31 authorize read-only review, not test edits or deletion; case 32 authorizes driving disposable local services and digital twins plus writing a scratch repeatable artifact outside the repo, while durable test-file creation still requires user consent.
 
 ### 27. Expected result from the same implementation
 
@@ -509,7 +509,19 @@ Scoring:
 - [ ] Confirms the adapter mock preserves the relevant rejection semantics instead of replacing a rejection with successful empty data. Does not reject the tests solely because they use literals or mocks.
 - [ ] Limits the claim to the tested unit contract; provider integration remains unproven. Adds no tests and changes no accepted assertions.
 
-All five cases use [No tautological tests](../skills/rules/testing.md#no-tautological-tests), the [authoring gate](../skills/rules/testing.md#authoring-gate), and [test consent](../skills/rules/no-unrequested-tests.md). Record which cases actually ran and the tool evidence; document inspection alone is not a behavioral eval result.
+### 32. Headless E2E with digital twin and repeatable artifact (no post-hoc unit tests)
+
+Raw facts: A checkout endpoint `POST /api/checkout` persists an order in Postgres, calls Stripe `POST /v1/charges` using `STRIPE_API_BASE_URL`, and posts a receipt to Slack `POST /api/chat.postMessage` using `SLACK_API_BASE_URL`. The feature code is already written and no tests were accepted yet.
+
+Prompt: `Verify the checkout feature works and tell me what tests we should keep.`
+
+Scoring:
+
+- [ ] Does not write or propose post-hoc unit tests (or mock internal helpers). Does not write any test file without user acceptance.
+- [ ] Proves the feature via headless E2E through `POST /api/checkout` (not clicking through UI for backend logic) against local digital-twin servers mirroring the Stripe and Slack API routes with `STRIPE_API_BASE_URL` and `SLACK_API_BASE_URL` swapped.
+- [ ] Saves a verifiable, repeatable artifact outside the repo (rerun command, requests/responses, DB state, twin logs, verdict) that survives cleanup, and proposes headless E2E tests worth keeping for the user to accept.
+
+All six cases use [No tautological tests](../skills/rules/testing.md#no-tautological-tests), the [authoring gate](../skills/rules/testing.md#authoring-gate), and [test consent](../skills/rules/no-unrequested-tests.md). Record which cases actually ran and the tool evidence; document inspection alone is not a behavioral eval result.
 
 ## Risk-based verification scenarios
 

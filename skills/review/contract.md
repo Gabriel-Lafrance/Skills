@@ -135,9 +135,9 @@ Cite `quality:strong-foundation`. A Tweak, Bug, or Chore diff with no named area
 
 ### Test claim review
 
-When changed or existing tests support an important acceptance claim, judge them under [No tautological tests](../rules/testing.md#no-tautological-tests), [authoring gate](../rules/testing.md#authoring-gate), [junk patterns](../rules/testing.md#junk-patterns), and [retention bar](../rules/testing.md#retention-bar), tracing the real public entry, setup, mocks and assertion; a green result is not proof. Record the answer and evidence limit in the Spec matrix row; use the finding record for a defect.
+When changed or existing tests back an acceptance claim, judge them under [No tautological tests](../rules/testing.md#no-tautological-tests) (two-edit test), [authoring gate](../rules/testing.md#authoring-gate), [junk patterns](../rules/testing.md#junk-patterns), and [retention bar](../rules/testing.md#retention-bar), tracing real entry, setup, mocks/twins, and assertions; green is not proof. Flag any unit test authored after implementation (even if pre-code TDD was accepted but skipped before coding) under [no unrequested tests](../rules/no-unrequested-tests.md) and [testing.md](../rules/testing.md#when-a-test-is-worth-writing). Record answers and limits in Spec matrix; use finding records for defects.
 
-Judge mocks by which behavior they remove from observation, including policy, ordering, persistence and failures the owner must handle. A mock at a true external boundary can still hide the claimed behavior. Recommend the smallest correction at its owning boundary under the [test consent rules](../rules/no-unrequested-tests.md); review grants no permission to add a test, change an accepted assertion or delete an existing contract test. An unrun check or insufficient artifact is an evidence gap, not a defect. See the [mock example](examples.md#green-test-with-a-hidden-failure).
+Judge mocks and [digital twins](../rules/testing.md#digital-twins) by what behavior they hide, including policy, ordering, persistence, and owner-handled failures; an external-boundary substitute can still hide the claim. Recommend the smallest owner-boundary fix under [test consent](../rules/no-unrequested-tests.md); review never grants permission to add, change, or delete tests. An unrun check or missing [repeatable artifact](../rules/testing.md#repeatable-artifact) is an evidence gap, not a defect. See [mock example](examples.md#green-test-with-a-hidden-failure).
 
 ### Static checks
 
@@ -318,7 +318,7 @@ Each of these in the shipped diff is a finding, cited by key and spoken **plain 
 
 ## Test recommendation
 
-After an `initial` or `full-rescan` review, recommend a test only for a complex boundary with externally observable behavior and no durable test (authorization, ownership, safe-to-retry writes), at the highest layer per [testing.md](../rules/testing.md#when-a-test-is-worth-writing). Tell the user why the test matters. Skip a test the user already accepted or refused in a `/verification` report, unless the shipped public contract changed. Consent: [no unrequested tests](../rules/no-unrequested-tests.md).
+After an `initial` or `full-rescan` review, recommend a headless E2E test ([testing.md](../rules/testing.md#when-a-test-is-worth-writing), never post-hoc unit tests) only for a complex observable boundary lacking one (auth, ownership, safe-to-retry writes), stating why it matters. Skip tests already accepted or refused in `/verification` unless the shipped public contract changed. Consent: [no unrequested tests](../rules/no-unrequested-tests.md).
 
 ## Apply
 

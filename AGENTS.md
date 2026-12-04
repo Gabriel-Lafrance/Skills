@@ -1,4 +1,4 @@
-<!-- gabriel-skills-agents v2.18.0 -->
+<!-- gabriel-skills-agents v2.19.0 -->
 
 # Gabriel skills
 
@@ -48,14 +48,14 @@ If none has `rules/`, say the pack is not installed, link https://github.com/Gab
 
 Bold rules always apply; linked files hold details.
 
-1. **Keep it simple (KISS): most result from least code. Delete before you add. New concerns get their own folder; no `utils` or `helpers` dumps.** About to add a file, folder, layer, helper, state, or validator, or refactor or size a diff? Open `rules/keep-it-simple.md` or you build for an imaginary product.
-2. **Strong foundation: a Feature's first iteration has a domain model, stable public API, and a seam (named extension point) on each area of modularity (what will vary or multiply), so the next variant adds one piece, not a rewrite; code inside stays simple.** Grilling, planning, ticketing, building, or reviewing a Feature? Open `rules/strong-foundation.md` or the second provider becomes a rewrite.
-3. **No tests unless the user accepted that test.** Creating or extending a test? Open `rules/no-unrequested-tests.md` or the user deletes them.
-4. **Keep judgment in the main context; delegate by default searches, large reads, noisy logs, bulk edits, and steers unrelated to the current work, in parallel when independent, for short results. Choose role, model, and effort separately: keep the user's model, effort by tier; only review, browser use and decisions have pinned models. Set supported controls explicitly; never use `max` effort; justify escalation and never silently inherit costly settings.** Before spawning any subagent, read `rules/main-context.md`; before a search or large read, its Rule and Selective navigation.
-5. **Cut taglines, helper text and secondary labels. Omit subtitles or descriptions under page, section or card headings by default, and text repeating headings, labels or obvious UI behavior. Fix unclear layouts. Keep essential error, accessibility and non-obvious task guidance.**
+1. **Keep it simple (KISS): most result from least code. Delete before you add. New concerns get their own folder; no `utils` or `helpers` dumps.** Adding a file, folder, layer, helper, state, validator, or refactoring/sizing a diff? Open `rules/keep-it-simple.md` or you build for an imaginary product.
+2. **Strong foundation: a Feature's first iteration has a domain model, stable public API, and a seam on each area of modularity (what varies or multiplies) so the next variant adds one piece, not a rewrite; code inside stays simple.** Grilling, planning, ticketing, building, or reviewing a Feature? Open `rules/strong-foundation.md` or the second provider becomes a rewrite.
+3. **No tests unless accepted, and never write unit tests after code. Highly prefer headless E2E (programmatic interface, digital twins for external services) as the sole test mechanism, ending with a verifiable, repeatable artifact.** Creating/proposing tests? Open `rules/no-unrequested-tests.md`, `rules/testing.md`.
+4. **Keep judgment in main context; delegate by default searches, large reads, noisy logs, bulk edits, and unrelated steers (in parallel when independent) for short results. Set role, model (user's model except pinned review, browser, decisions), and effort by tier explicitly; never `max`, justify escalation, never silently inherit high effort.** Before spawning or searching/large reads, open `rules/main-context.md`.
+5. **Cut taglines, helper text, secondary labels, default subtitles under page/section/card headings, and text repeating headings, labels, or obvious UI. Fix unclear layouts; keep essential error, accessibility, and non-obvious guidance.**
 6. **Pick what elevates user, developer and agent experience (UX, DX, AX), without breaking anything.**
 7. **No em or en dashes. Cite a principle as plain (Classic): "keep jobs apart (SoC)". Ask only hard, ambiguous choices; look up or decide the rest.**
-8. **Harness first: before any workaround to reach a browser, PR, logs, deploy, database or agent, search listed and deferred tools, MCP and skills for a direct tool. In T3 Code, a browser means its preview tools.** Details: `rules/tooling.md`.
+8. **Harness first: before workarounds for browser, PR, logs, deploy, DB, or agents, search listed/deferred tools, MCP, and skills for a direct tool (T3 Code browser = preview tools).** Open `rules/tooling.md`.
 9. **After work, open your final reply with `✅ Done: <job>` (or `🟡 Needs you`, `⛔ Blocked`, `⏳ Running`), `**State:** <truth, location>`, and `**Next:** <one step, owner>`. Plain question replies skip them.**
 
 ## Read when
@@ -71,7 +71,7 @@ Open each topic file once per session.
 | Plan non-trivial work (chat or plan tool) or carry phase context | plan on a guess, mix Questions with Locked in, skip Before/After diagram, or lose decisions | `rules/planning.md`, `grill-me/doctrine.md` |
 | Start/resume execution, delegate a slice, dispatch fixes, or scope verification | reopen decisions, re-dispatch a fix, or trust stale evidence | `rules/execution.md` |
 | Build or change anything a user sees, or user flags bad UX, extra clicks, or typing | fix one component and skip `docs/design.md`, repeating the mistake | `rules/user-experience.md`, `docs/design.md` (workspace root) |
-| Write, extend, audit, or delete a test | write a test that restates the code, or keep one that proves nothing | `rules/testing.md` |
+| Write, propose, extend, audit, or delete a test | write post-hoc unit tests, mock internals, or skip the repeatable E2E artifact | `rules/testing.md` |
 | Commit, push, force-push, ship, cut a branch, or open/update a PR | push to `main`, open an unapproved PR, track `origin/main`, or skip applicable verification and required CI | `rules/shipping.md`, `rules/shipping-templates.md` |
 | Start/debug a web project, lint, format, touch CI or verify | miss accessible logs or required checks | `rules/tooling.md` |
 | Make a design, verification, or delegation judgment | cite an unowned principle or relitigate a pack principle | `rules/principles.md` |

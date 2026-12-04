@@ -33,7 +33,7 @@ reason, not a user questionnaire.
 | Meaningful conflict resolution | Resolved behavior and relevant consumers/tests/checkers; widen for shared effects |
 | Localized bug with bounded consumers | Reproduce/check the changed behavior, relevant existing tests, and affected lint/type checks when configured; check direct regressions |
 | Docs/copy/types/config | Links, syntax, rendering or consuming checks as relevant; inspect the runtime or consumer reach of types/config |
-| Auth, permissions, money, shared infrastructure/contracts, schema or migration | Broader integration and affected consumer/failure/recovery checks; full suites when coupling or uncertainty warrants them |
+| Auth, permissions, money, shared infrastructure/contracts, schema or migration | Headless E2E (programmatic interface, digital twins, repeatable artifact) and affected consumer/failure/recovery checks; full suites when coupling or uncertainty warrants them |
 | Explicit request for full verification/all suites | Inventory and run every configured suite requested, reporting unavailable checks; do not silently substitute a narrow pass |
 
 Run existing checks with supported package/path/project selection when it preserves their meaning. If a checker cannot be scoped safely, use its standard command or disclose the gap; do not invent unsupported filters. Expand after failures or newly discovered shared impact. Required repository checks, security rules, hooks, and remote CI still apply; scope selection never waives them or changes CI/branch protection.

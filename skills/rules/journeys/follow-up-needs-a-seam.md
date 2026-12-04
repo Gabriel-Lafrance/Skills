@@ -32,7 +32,7 @@ Option b bolts a special case onto the foundation, and the third currency repeat
 ## 3. Two builds, in order
 
 1. **Refactor.** Remove the hardcoded value first ([keep-it-simple.md](../keep-it-simple.md#before-you-add), subtract first). `makeUserPay` takes a `currency`, and every current caller passes `"cad"`. Verify preserved behavior with relevant existing billing tests and affected caller/type checks under [verification scope](../execution.md#verification-scope). When the user requests tickets separately, `/write-ticket` makes this its own implementation ticket (kind Refactor). It ships on its own branch: `refactor/IN-57-pass-currency-through-billing`.
-2. **Feature.** Now USD fits the seam: checkout picks the currency from the customer's country. `/verification` proposes one test: a US customer's payment through `makeUserPay` is charged in USD.
+2. **Feature.** Now USD fits the seam: checkout picks the currency from the customer's country. `/verification` proves it headlessly against the Stripe digital twin with a repeatable artifact and proposes one headless E2E test: a US customer's payment through the checkout endpoint records a USD charge in the twin.
 
 ## 4. Review
 
