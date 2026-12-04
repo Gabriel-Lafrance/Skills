@@ -25,11 +25,8 @@ skills/
     execution.md         # ready-ticket preflight, evidence, remediation, verification scope, Git sync
     pr-lifecycle.md      # PR watching and takeover, shared by /babysit-pr and /takeover-pr
     dev-server-logs.md   # reading dev server logs while verifying
-    journeys/            # one piece of work followed through skills and rules; /ask-gabriel is the map
-    code-quality.md      # code quality rules (quality:* cite keys), named principles, mechanical rules
-    code-quality-examples.md   # good vs bad snippets for code-quality.md
+    code-quality.md      # code quality rules (quality:* cite keys), named principles
     code-structure.md    # code structure rules (structure:* cite keys)
-    code-structure-examples.md # good vs bad shapes for code-structure.md
     planning.md          # grill first, Before/After change diagram, in-chat execution context
     user-experience.md   # every UI and UX rule (ux:*), React and UI, docs/design.md contract
     ui-craft.md          # on-demand typography, translucent surfaces, and component micro-polish
