@@ -4,6 +4,8 @@
 
 No tests unless the user accepted that test. Changing code is not a reason to add a test.
 
+**Never write unit tests after you write code.** Prefer headless E2E tests (programmatic interface, [digital twins](testing.md#digital-twins), [repeatable artifact](testing.md#repeatable-artifact)) as the sole testing mechanism; test-first (TDD) applies only before changing code when the user explicitly requests TDD or accepts a failing test first, routed through `/verification` before production edits ([testing.md](testing.md#test-first-exception)).
+
 Leave test files unchanged for a small tweak, copy change, rename, comment, type-only edit, wiring change, formatter, UI chrome, generated code, or a one-line fix. Skip a test that chases coverage, violates [No tautological tests](testing.md#no-tautological-tests), or exists because the suite should cover this.
 
 Running tests that already exist is fine. Fix an existing assertion only when this change made that assertion lie, and add no new case beside it. When that assertion belongs to a test the user accepted, changing it needs the user's decision.

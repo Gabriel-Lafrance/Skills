@@ -85,7 +85,7 @@ After both gate handoffs are in, report the outcome in chat as a [final report](
 - …
 
 ## Evidence
-- `/verification`: <verified | failed | inconclusive, per Done when / rule / seam>
+- `/verification`: <verified | failed | inconclusive, per Done when / rule / seam; repeatable artifact path and rerun command>
 - `/review`: …
 
 ## Decisions and rules
