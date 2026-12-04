@@ -62,6 +62,30 @@ codex plugin add gabriel-skills@gabriel-skills
 
 Install **gabriel-skills** from **Customize → Marketplace** (public listing or your team marketplace). Team admins can import this repo from **Cursor Dashboard → Plugins → Add Marketplace → Import from Repo** using `https://github.com/Gabriel-Lafrance/Skills`. The Cursor manifests are in [`.cursor-plugin/`](./.cursor-plugin/), with the same category and tags as the Claude listing. Cursor follows [`AGENTS.md`](./AGENTS.md). There is no Cursor rules copy.
 
+## Add-ons: skills I use from other packs
+
+These are not part of this pack. Each stays in its upstream repo under its own license and rules, and installs beside the pack skills with the same skills CLI. The list lives in [`scripts/addons.txt`](./scripts/addons.txt): one skill and source repo per line.
+
+| Skill | Source | What I use it for |
+| --- | --- | --- |
+| [draw-icons](https://skills.ronykax.com/draw-icons) | [ronykax/skills](https://github.com/ronykax/skills) | Drawing a product's custom SVG icon set in its own visual style, from one icon to a full set |
+
+One command installs every Gabriel skill, and `--with-addons` adds every add-on in the list:
+
+```bash
+# macOS / Linux, from a clone of this repo (user level by default)
+./scripts/install.sh                  # this pack only
+./scripts/install.sh --with-addons    # this pack plus add-ons
+```
+
+```powershell
+# Windows PowerShell
+.\scripts\install.ps1
+.\scripts\install.ps1 -WithAddons
+```
+
+Add `--project` (or `-Project` in PowerShell) to install into the current repo instead of user level, and `--dry-run` (or `-DryRun`) to print the commands first. The script copies skill folders only; run `/setup-gabriel-skills` after it to place `AGENTS.md`. Refresh the pack and the add-ons together with `npx skills@latest update -g -y`. Marketplace plugins ship only this repo, so add-ons always install through the script or their own `npx skills add` line.
+
 ## How it works
 
 [`AGENTS.md`](./AGENTS.md) is the always-on index. The rules it points to live in [`skills/rules/`](./skills/rules/SKILL.md); [`code-quality.md`](./skills/rules/code-quality.md) and [`code-structure.md`](./skills/rules/code-structure.md) always apply, with good and bad snippets in [`code-quality-examples.md`](./skills/rules/code-quality-examples.md) and [`code-structure-examples.md`](./skills/rules/code-structure-examples.md). Agents talk to you in ordinary words, and chat replies follow [`writing-style.md`](./skills/rules/writing-style.md). `/ask-gabriel` stays a thin router and does not restate those rules.
