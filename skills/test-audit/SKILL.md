@@ -17,7 +17,7 @@ Adapted from [openclaw test-audit](https://github.com/openclaw/openclaw/tree/mai
 
 ## Read when
 
-- Before discovery: [testing.md](../rules/testing.md). Its [No tautological tests](../rules/testing.md#no-tautological-tests), [junk patterns](../rules/testing.md#junk-patterns), and [retention bar](../rules/testing.md#retention-bar) own the judgment.
+- Before discovery: [testing.md](../rules/testing.md). Its [No tautological tests](../rules/testing.md#no-tautological-tests) (two-edit test), [junk patterns](../rules/testing.md#junk-patterns), and [retention bar](../rules/testing.md#retention-bar) own the judgment.
 - Before editing production or test-support code: [code-quality.md](../rules/code-quality.md), [code-structure.md](../rules/code-structure.md).
 - Discovery and ledgers are subagent work.
 
@@ -25,7 +25,7 @@ Adapted from [openclaw test-audit](https://github.com/openclaw/openclaw/tree/mai
 
 - Discovery is read-only. Change tests, fixtures, or source only for the batch whose evidence is complete, and keep that batch restorable on its own.
 - This skill adds no new coverage. Moving a retained regression to its owner or repairing a vacuous assertion is part of the batch. A new test needs [the user's acceptance](../rules/no-unrequested-tests.md).
-- A test that must change for a behavior-preserving reorganization is suspect, not automatically deletable.
+- A test that must change for a behavior-preserving reorganization fails the two-edit test and is suspect, not automatically deletable: verify it adds no independent contract protection under the [retention bar](../rules/testing.md#retention-bar) before removing it. Fragile post-hoc unit tests pinned to private internals or duplicating an existing E2E boundary test are prime pruning candidates; existing contract tests still earn retention.
 - User start only. `/task` does not nest this skill.
 
 ## Value bar

@@ -141,11 +141,11 @@ Review returns `standards-billing-authority-checkout` with evidence to the
 
 The ticket requires retrying `billing.makeUserPay(orderId)` without a second charge. The test calls that public entry twice, but its provider mock deduplicates on `orderId` even when the production caller omits the provider's idempotency key. The green assertion proves the mock's policy. Inspecting the caller and provider contract shows that production retries can charge twice.
 
-Report the missing key and the test's suppressed failure mode with path evidence in a finding record. A boundary fake that follows the real provider contract would expose the regression without asserting private helper calls. A mock's presence alone is no defect; one that preserves the relevant provider semantics may be appropriate.
+Report the missing key and the test's suppressed failure mode with path evidence in a finding record. A faithful [digital twin](../rules/testing.md#digital-twins) mirroring the real provider's API contract would expose the regression without asserting private helper calls. A boundary substitute alone is no defect; one that preserves the relevant provider semantics may be appropriate.
 
 ## Test recommendation
 
 ```markdown
 ## Needs a test
-- `billing.makeUserPay`: its externally observable authorization and idempotency behavior lacks a durable test.
+- `billing.makeUserPay`: headless E2E through the checkout/billing endpoint against the Stripe digital twin to prove authorization and idempotency, with a repeatable artifact.
 ```

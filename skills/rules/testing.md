@@ -1,8 +1,8 @@
 # Testing
 
-[`/verification`](../verification/SKILL.md) writes tests. [`/test-audit`](../test-audit/SKILL.md) prunes and repairs existing tests against the same bar.
+[`/verification`](../verification/SKILL.md) proves behavior and writes accepted tests. [`/test-audit`](../test-audit/SKILL.md) prunes and repairs existing tests against the same bar.
 
-Parts of the authoring gate, junk patterns, and retention bar are adapted from [openclaw test-audit](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) (MIT).
+Behavior-testing and test-first rules are adapted from poteto's [pstack](https://github.com/backnotprop/pstack) (`principle-test-behavior-not-implementation`, `tdd`, MIT). Parts of the authoring gate, junk patterns, and retention bar are adapted from [openclaw test-audit](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) (MIT).
 
 ## When a test is written
 
@@ -10,23 +10,41 @@ Only after the user [accepted it](no-unrequested-tests.md#accepted-means).
 
 ## When a test is worth writing
 
-A test earns its place when it repeats a verification that matters: a real user flow or a real boundary that could break unnoticed. Pick the highest layer that proves it:
+Proving it works is the bottleneck. **Never write unit tests after you write code:** they break on refactors and burn time fixing mocks instead of features.
 
-1. **End to end:** the user's flow through the running app (browser, CLI, or API client) against local or disposable services.
-2. **Integration:** one real boundary (an endpoint, mutation, job, webhook, migration, or query) against the real database or runtime, faking only the outside network.
-3. **Unit:** only for logic that is hard to get right and must always return the right value, such as tax rounding, a scheduling formula, or a scoring curve. Say why no higher layer fits.
+Highly prefer **headless E2E tests** as the sole testing mechanism for complex features and real boundaries:
 
-Skip thin wrappers, formatters, UI chrome, generated code, types-only files, coverage targets, and [tautological tests](#no-tautological-tests). If nothing qualifies, propose nothing.
+1. **Headless E2E (default):** drive the running product through a real programmatic interface (API, RPC, CLI, control command, queue, or webhook), not the UI, against the real runtime and database, with [digital twins](#digital-twins) for external services and a [repeatable artifact](#repeatable-artifact) at the end.
+2. **UI E2E (UI behavior or no programmatic surface):** drive a browser only for UI-specific claims (layout, craft, keyboard/focus, client state, routing, error boundaries) or flows with no programmatic surface.
+
+Skip post-hoc unit tests, thin wrappers, formatters, UI chrome, generated code, types-only files, coverage targets, and [tautological tests](#no-tautological-tests). If nothing qualifies, propose nothing.
+
+### Digital twins
+
+Replace external integrated services (Stripe, Slack, Gmail, third-party APIs) with working local mock servers (such as a FastAPI or HTTP server mirroring each service's API routes, status codes, errors, and callbacks), wired by swapping only the app's base URLs via config or env vars. Keep internal databases, auth, queues, and domain logic real; add no `if (isTest)` branches. What a twin receives is observable behavior; note unmodeled provider quirks as stand-in gaps.
+
+### Repeatable artifact
+
+Every E2E run (existing suite, scratch drive, or maintenance pass) writes a verifiable, repeatable artifact bundle outside the repo (harness artifact dir or OS temp dir; never committed unless requested) that survives cleanup and stays replayable:
+
+- Exact rerun command, pinned revision (plus diff patch if uncommitted), env/base-URL overrides, and any non-repo driver, seed, or digital-twin definitions the command needs
+- Captured inputs and observed responses/exit codes, storage state, twin request logs (plus screenshots/traces if UI was driven), and pass/fail verdict
+
+### Test-first exception
+
+Reconciled with pstack `tdd` and [no unrequested tests](no-unrequested-tests.md): only when the user explicitly requests TDD or accepts a failing regression test **before** changing production code, run `/verification` before the first production edit to write the smallest failing behavior test (preferring headless E2E, else the narrowest existing public interface) and confirm it fails for the intended reason; then implement the minimal fix and rerun via `/verification` to confirm it passes. Never author a unit test after implementation; if a clean test is impractical, prefer no new test over a bad test and use a repeatable executable check.
 
 ## No tautological tests
 
-**Never write or extend a tautological test.** Test consent, a green run, or a coverage target does not relax this prohibition. Assert observable behavior at its real owning boundary against an expectation independently grounded in the accepted requirement or a public, external, or separately specified contract.
+**Never write or extend a tautological test.** Test consent, a green run, or a coverage target does not relax this. Assert observable behavior at its real owning boundary against an expectation independently grounded in the accepted requirement or a public, external, or separately specified contract.
 
-Do not derive the expected result from the implementation under test, copy its current constants or logic as the specification, compare a value with itself, or assert behavior supplied entirely by the test's own mock setup. Do not grep private names, call shapes, or source structure as a substitute for executing the claimed behavior.
+Apply the **two-edit test** (keep only tests that pass both): (1) break the behavior (wrong value, skipped or doubled effect) and the test must fail; (2) change private internals with the same observable result and it must pass. Rewrite or delete failures (with consent). External or digital-twin calls are behavior; internal helper calls are not. Assert error types callers branch on, not message prose, and pair "this never happens" with a case where it does.
 
-Mocks and literal expected values are fine; faithful substitutes at true external boundaries are useful.
+Do not derive the expected result from the implementation under test, copy its current constants or logic as the specification, compare a value with itself, or assert behavior supplied by test mock setup. Do not grep private names, call shapes, or source structure instead of executing the claimed behavior.
 
-An independently mandated static or source contract is not a tautology, such as an exact public manifest key an external loader requires or a byte value a protocol fixes. Cite that independent obligation, inspect the actual consumed artifact, and identify the consumer-breaking change the check catches. Calling private code shape an architecture contract does not make a self-derived expectation independent. Apply the [retention bar](#retention-bar), without using it to waive this prohibition.
+Mocks and literal expected values are fine; faithful boundary substitutes ([digital twins](#digital-twins) at external service boundaries) are useful.
+
+An independently mandated static or source contract is not a tautology, such as a required public manifest key or fixed protocol byte. Cite that obligation, inspect the actual consumed artifact, and name the consumer-breaking change it catches. Private code shape is not an independent contract. Apply the [retention bar](#retention-bar) without waiving this rule.
 
 | Bad: the test supplies its own answer | Good: independent claim and observable result |
 | --- | --- |
@@ -42,9 +60,9 @@ Report an existing tautology to the owning workflow; deleting or changing it fol
 Write an accepted test only once all four questions have answers:
 
 1. What observable behavior, invariant, or independent contract does it protect, and what is the independent source of its expected outcome?
-2. What plausible incorrect behavior makes it fail, and do setup or mocks hide that failure mode? Apply [No tautological tests](#no-tautological-tests).
-3. Why does existing coverage not already catch that failure? Each contract has one primary test owner at the strongest boundary. Another layer needs its own risk the owner cannot reach, such as a transport or lifecycle failure. Extend a table-driven case or shared fixture instead of adding a near-duplicate test, and fold duplicated setup in the same change.
-4. Does it need production code that only the test uses (export, flag, wrapper, injection hook)? If yes, test at the real boundary instead.
+2. What plausible incorrect behavior makes it fail, and do setup, mocks, or twins hide that failure mode? Apply [No tautological tests](#no-tautological-tests) and its two-edit test.
+3. Why does existing coverage not already catch that failure? Each contract has one primary test owner at the strongest boundary (preferring headless E2E). Another layer needs its own risk the owner cannot reach, such as a transport or lifecycle failure. Extend a table-driven case or shared fixture instead of adding a near-duplicate test, and fold duplicated setup in the same change.
+4. Does it need production code that only the test uses (export, flag, `if (isTest)` branch, wrapper, injection hook)? Configurable service base URLs for [digital twins](#digital-twins) are normal config; otherwise test at the real boundary instead.
 
 Then check it against every [junk pattern](#junk-patterns). A test that breaks under a behavior-preserving refactor asserts implementation; rewrite it at the owning boundary before it lands.
 
@@ -52,6 +70,7 @@ A bug regression test must fail on the pre-fix code for the intended reason and 
 
 ## Junk patterns
 
+- Post-hoc unit tests written after implementation, or unit tests duplicating an existing E2E boundary test
 - Assertion-free coverage probes
 - Self-comparisons and identity copies
 - Copied fixtures, inventories, manifests, or export lists
@@ -70,20 +89,21 @@ A bug regression test must fail on the pre-fix code for the intended reason and 
 
 ## Retention bar
 
-Keep a test when it independently enforces a public API, SDK, protocol, config, migration, storage, security, platform, default, generated cross-language, package, release, or architecture contract. Also keep:
+Keep an existing test when it passes the two-edit test and independently enforces a public API, SDK, protocol, config, migration, storage, security, platform, default, generated cross-language, package, release, or architecture contract. Also keep:
 
 - Call ordering when the order is observable behavior
 - A regression with a credible failure mode
 - Source inspection when it is the cheapest independent guard: it fails when the contract changes (the user-facing key, byte, or path) and survives an identifier-only rename
 - A test that fails on the current code: treat it as a possible product bug, reproduce it, and fix the owner instead of deleting the test
 
-Static or slow is not a reason to delete. A test that looks like implementation may still be the only proof of a contract. Prove otherwise before removing it.
+Static, slow, or unit-level is not by itself a reason to delete an existing test; a test that looks like implementation may still be the only proof of a contract. Prove otherwise before removing it.
 
 ## What a good test looks like
 
 | Rule | Meaning |
 | --- | --- |
-| Public entry | Exercise the public entry point, not internals (`structure:deep-public-surface`). Mock only true external boundaries (network, clock, storage, authentication) |
+| Public entry | Drive the headless programmatic interface first (`structure:deep-public-surface`), not internals or UI clicks for backend logic. Replace external services with [digital twins](#digital-twins) via base-URL swaps; mock no internals |
+| Repeatable artifact | Every E2E run writes a [verifiable, repeatable artifact](#repeatable-artifact) outside the repo that survives cleanup |
 | Name the invariant | Every test title states it |
 | Cite the rule | When the work has a rule that must stay true (Rule N), the test names it |
 | Small set | Core outcome, critical guard, meaningful edge, and the known regression when the proposal named one. A few scenarios over combinatorial or snapshot theater |
@@ -93,12 +113,12 @@ Static or slow is not a reason to delete. A test that looks like implementation 
 
 ## Proposal
 
-`/verification` lists the tests worth keeping in its report and keeps going; nothing waits for an answer. Number them, highest layer first:
+`/verification` lists the E2E tests worth keeping in its report and keeps going; nothing waits for an answer. Never propose post-hoc unit tests. Number them:
 
 ```markdown
 ### Tests worth keeping
-1. **E2E: a double submit charges once** (Rule 2). Why: a double click could charge twice. What: one charge per retry key. How: submit checkout twice in the browser and assert one charge in the Stripe test log.
-2. **Integration: only the owner can refund** (Rule 3). Why: a caller could refund someone else's payment. What: a non-owner is rejected. How: call `refundPayment` as a non-owner and assert the rejection and no refund row.
+1. **Headless E2E: a double submit charges once** (Rule 2). Why: a double submit could charge twice. What: one charge per retry key. How: POST the checkout endpoint twice with the same retry key against the Stripe digital twin, assert one charge in the twin log, and save the repeatable artifact.
+2. **Headless E2E: only the owner can refund** (Rule 3). Why: a caller could refund someone else's payment. What: a non-owner is rejected. How: POST the refund endpoint as a non-owner and assert 403, no refund row, and zero calls to the Stripe digital twin.
 ```
 
 The report's **Next** line says how to keep them: "Reply `tests 1 2` to write them."
@@ -120,12 +140,12 @@ it("states the locked behavior", () => {
 
 ## Process
 
-1. Start from a verification that passed, or a reproduced bug, and the rule it proves.
-2. Pick the [highest layer](#when-a-test-is-worth-writing) that proves it, and find the repository's runner, layout, and nearby tests.
+1. Start from a verified E2E check, or a reproduced bug (test-first only when explicitly requested or accepted before code), and the rule it proves.
+2. Use headless E2E (programmatic interface, digital twins for external services, repeatable artifact) unless the claim is UI-specific, the flow has no programmatic surface, or an explicit [test-first exception](#test-first-exception) applies. Find the repository's runner, layout, and nearby tests.
 3. Run the [authoring gate](#authoring-gate).
 4. Not [accepted](no-unrequested-tests.md#accepted-means)? Add it to the [proposal](#proposal) and stop.
-5. Write it through the real entry with the proposal's Why / What / How as its comment. Leave refactoring out of the change.
-6. Run the focused test. A failure on existing behavior is a bug report: report it, and change production code only at a user request.
+5. Write it through the real public entry with the proposal's Why / What / How as its comment. Leave refactoring out of the change.
+6. Run the focused test and confirm its repeatable artifact survives cleanup. A failure on existing behavior is a bug report: report it, and change production code only at a user request.
 7. Report with the handoff below.
 
 ### Handoff
@@ -135,5 +155,6 @@ it("states the locked behavior", () => {
 - **Claim:** <Why / What / How>
 - **Files:** <changed test files>
 - **Verification:** `<command>`: pass | fail
+- **Artifact:** <outside-repo path and exact repeatable rerun command>
 - **Break signal:** <outside edit that makes this test fail>
 ```

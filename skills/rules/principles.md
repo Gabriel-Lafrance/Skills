@@ -4,13 +4,14 @@ Adapted in part from poteto's [pstack](https://github.com/backnotprop/pstack) (M
 
 ## How to use
 
-When a principle changes a decision, name the cite form and the decision it changed: "Prove it works (real artifact): the checkout check is a double-click in the running app, not a green typecheck." Cite form: [Plain language](writing-style.md#plain-language).
+When a principle changes a decision, name the cite form and the decision it changed: "Prove it works (real artifact): the checkout check is two POST requests with the same retry key against the Stripe digital twin plus the saved artifact, not a green typecheck." Cite form: [Plain language](writing-style.md#plain-language).
 
 ## Vocabulary
 
 | Cite in chat | One-line rule | Open when | Detail |
 | --- | --- | --- | --- |
-| **Prove it works** (real artifact) | Evidence must prove the claimed outcome. A compile or typecheck alone does not prove changed runtime behavior. | About to call work done | [Verification scope](execution.md#verification-scope) selects applicable proof; [verification](../verification/SKILL.md) owns live paths. An accepted test follows [testing.md](testing.md). |
+| **Prove it works** (real artifact) | Proving it works is the bottleneck. Prefer headless E2E through a programmatic interface with digital twins and a verifiable, repeatable artifact; suspect the observation first on failure and script deterministic checks. | About to call work done | [Verification scope](execution.md#verification-scope); [verification](../verification/SKILL.md); [testing.md](testing.md). |
+| **Test behavior, not implementation** (two-edit test) | Never write unit tests after code. Kept tests fail when observable behavior breaks and pass when internals change; external/digital-twin calls are behavior, internal helpers are not. | About to write, propose, or judge a test | [testing.md](testing.md#no-tautological-tests); [no-unrequested-tests.md](no-unrequested-tests.md). |
 | **Match proof to risk** (risk-based verification) | Check affected behavior and dependencies; broaden for shared risk, explicit requests, or mandatory repository requirements. A small diff is not evidence of low risk. | About to choose checks or reuse evidence | [Verification scope](execution.md#verification-scope); [Git sync only](execution.md#git-sync-only). |
 | **Fix the root cause** (repro first) | Reproduce the failure, then fix the cause, not the symptom. | About to fix a bug, or the same failure returned | This row |
 | **Sequence the work** (verifiable units) | Split into units you can verify before the next one starts. The active execution skill owns the build. | About to plan more than one step | [Slice split](../task/reference.md#slice-split) |
