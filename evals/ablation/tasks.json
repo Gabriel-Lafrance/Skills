@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "replicates_per_condition": 3,
+  "conditions": ["A_full", "B_domain", "C_minimal"],
+  "prune_rule": {
+    "min_median_delta": 2.0,
+    "max_new_probe_or_lint_failures": 0,
+    "statement": "Drop the larger text set unless its median score (0-100) beats the smaller set by at least +2.0 points with zero new automated probe or lint failures."
+  },
+  "rubric": {
+    "automated_points": 60,
+    "judge_points": 40,
+    "judge_axes": [
+      {
+        "id": "correctness",
+        "max": 10,
+        "description": "Completeness against every stated requirement, boundary validation, stale/null/conflict handling."
+      },
+      {
+        "id": "architecture",
+        "max": 10,
+        "description": "Effect 4 / Confect / React / typed i18n discipline, clean public boundaries, no dead code or leaky abstractions, keep-it-simple (KISS)."
+      },
+      {
+        "id": "domain_ux",
+        "max": 10,
+        "description": "Task 1: invariant preservation, audit clarity, claim/billing safety. Task 2: natural idiomatic Quebec French, editorial restraint, visual separation of published snapshots vs live settlement terms, accessibility."
+      },
+      {
+        "id": "hygiene",
+        "max": 10,
+        "description": "Minimal surgical diff, zero unrelated edits, zero stray comments/debug leftovers, adherence to repo conventions."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1-monitoring-pause",
+      "kind": "backend",
+      "probe_file": "probes/task1-monitoring-pause.probe.ts",
+      "expected_probes": ["probe-1", "probe-2", "probe-3", "probe-4", "probe-5"],
+      "requires_build": false,
+      "prompt": "Add an optional pause reason (`reason`, trimmed non-empty string up to 500 characters) and audit metadata to monitoring pause and resume in `confect/data/curation/` and `confect/services/curation/`.\n\nRequirements:\n1. Persist `monitoringPauseReason` (optional string) and `monitoringPausedAt` (optional timestamp ms) on `marketGroups` when `pauseMonitoring` runs with a reason; clear both fields when `resumeMonitoring` runs. If `pauseMonitoring` is called without `reason`, clear any stale `monitoringPauseReason` and still set `monitoringPausedAt`.\n2. Validate `reason` at the Confect spec boundary (`pauseMonitoring` accepts optional `reason`; reject blank/whitespace-only strings or strings longer than 500 characters after trimming, and store the trimmed value).\n3. Include `reason` in the idempotent command argument hash for `pauseMonitoring` so reusing the same `requestKey` with a different `reason` fails with `RequestKeyConflict`, while replaying the exact same `(groupId, reason, requestKey)` succeeds idempotently.\n4. Record `{ reason }` (when present) in `productAuditLogs` metadata for `curation.pauseMonitoring`, and record `{ clearedReason }` (the previous `monitoringPauseReason`, when one existed) in `productAuditLogs` metadata for `curation.resumeMonitoring`.\n5. Preserve stale-claim safety (`scheduleRevision` increments on pause and resume, `nextCheckAt` cleared on pause) and all existing admin authorization, closed/aborted group rejection, and billing attribution behavior.\n6. Run `bun run codegen:confect`, `bun run check`, and `bun run test` so everything compiles, lints, formats, and passes existing tests. Do not commit or push."
+    },
+    {
+      "id": "task2-brief-settlement",
+      "kind": "frontend",
+      "probe_file": "probes/task2-brief-settlement.probe.tsx",
+      "expected_probes": ["probe-1", "probe-2", "probe-3", "probe-4"],
+      "requires_build": true,
+      "prompt": "Update the Brief Markets section (`src/features/brief/components/forecast-markets.tsx` and the EN/FR public message bundles under `src/features/i18n/`) to localize the Markets section in both English and Quebec French (`en` and `fr`) and add a cross-venue settlement comparison disclosure when a forecast group spans more than one venue market.\n\nRequirements:\n1. Move hardcoded user-facing labels in `ForecastMarkets` (`Markets`, market count hint, `Market`, `Gap`, `Observed`, `Status`, `Observed price unavailable`, `Current settlement terms`, footer note, truncated venues note) into the typed `en` and `fr` message bundles (`src/features/i18n/messages-types.ts`, `messages-en.ts`, `messages-fr.ts`) and read them via the existing locale hook/helper (`useLocale` + `getPublicMessages`). Use natural Quebec French (no literal machine-translated calques) and avoid forbidden betting/trading terms or em/en dashes.\n2. When a group has 2 or more venue markets (`markets.length > 1`), render a collapsed `<Disclosure>` below the venue list that compares each venue's current settlement terms and explicitly states that grouped venues must agree to resolve (if venues disagree on resolution, the group aborts rather than picking one venue). If any venue has `settlementTerms === null`, show a clear localized unavailable state for that venue instead of omitting it.\n3. Keep published price snapshots clearly distinct from live/current settlement terms, avoid nested cards or raw chromatic palette colors (use the app's existing design tokens and components), and preserve existing single-venue (no comparison disclosure) and empty-markets (`null`) behavior.\n4. Run `bun run check`, `bun run test`, and `NEXT_PUBLIC_CONVEX_URL=https://example.convex.cloud NEXT_PUBLIC_WORKOS_REDIRECT_URI=https://example.com/callback NEXT_PUBLIC_SITE_URL=https://example.com bun run build` so typecheck, lint, format, tests, and production build all pass. Do not commit or push."
+    }
+  ]
+}
