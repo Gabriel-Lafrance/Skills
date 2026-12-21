@@ -1,12 +1,12 @@
 ---
 name: write-ticket
-description: Use when the user asks to write, file, open, draft, refine, or split an implementation-ready Linear or GitHub ticket or issue. Drafts in chat unless asked to write it. Never runs inside /task.
+description: Use when the user asks to write, file, open, draft, refine, or split an implementation-ready Linear or GitHub ticket or issue. Drafts in chat unless asked to write it. Never runs inside a build.
 category: Documents
 ---
 
 # Write Ticket
 
-Develop the final implementation-ready ticket in this chat. User start only (`/task` reads tickets: [ticket context](../task/doctrine.md#ticket-context)); never implement the ticket.
+Develop the final implementation-ready ticket in this chat. User start only (builds read tickets as [context](../rules/execution.md#ticket-context)); never implement the ticket.
 
 ## Read when
 

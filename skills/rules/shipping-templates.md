@@ -1,30 +1,5 @@
 # Shipping templates
 
-## Questions and announcements
-
-Type and ticket (omit settled items):
-```markdown
-## Questions
-Reply like: 1a 2a
-
-1. Change type?
-   - a) Feature / b) Tweak / c) Bug / d) Refactor / e) Chore (mark matching one ← recommended)
-2. Ticket?
-   - a) <detected IN-#### / #N> ← recommended
-   - b) Other: paste Linear ID, GitHub issue, or URL
-   - c) no-ticket (you said there is none)
-```
-
-Branch announcement (Locked in message):
-```markdown
-## Locked in (tell me if this is wrong)
-**Type:** <Type> · **Ticket:** <ID> · **Branch:** `<branch>` · **Base:** `<base>` · **Push:** yes
-```
-
-Draft/publish questions:
-- `1. Draft a PR and publish it?` (`a) yes: show draft first, then publish ← recommended`, `b) no: stop after branch and push`, `c) draft only: show in chat, do not create`)
-- `1. Publish this PR as shown?` (`a) yes ← recommended`, `b) no: say what to edit`)
-
 ## PR title and body
 
 Title: `[IN-1234] Short imperative summary` or `[#42] Short imperative summary`. Open the body with the concrete problem and resulting behavior in 1-2 sentences before implementation details. Keep actual QA evidence separate from unrun checks.

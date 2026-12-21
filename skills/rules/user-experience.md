@@ -1,8 +1,8 @@
 # User experience
 
-`ux:user-facing`. Apply to screens, components, styling, visible copy, client interaction, and locale strings, even when `docs/design.md` is silent. Backend-only work adds no UX ceremony. Align contradicting UI with `docs/design.md`.
+`ux:user-facing`. Apply to anything a person uses (web, mobile, desktop, terminal, game): screens, commands, output, copy, interaction, and locale strings, even when `docs/design.md` is silent. Non-UI work adds no UX ceremony. Align contradicting UI with `docs/design.md`.
 
-Open on demand: [ui-craft.md](ui-craft.md), [mobile-web.md](mobile-web.md), [animation-performance.md](animation-performance.md), [animation-vocabulary.md](animation-vocabulary.md).
+With the `ui` addon, open on demand: `rules/ui-craft.md`, `rules/mobile-web.md`, `rules/animation-performance.md`.
 
 ## Action and continuation
 
@@ -30,6 +30,10 @@ Open on demand: [ui-craft.md](ui-craft.md), [mobile-web.md](mobile-web.md), [ani
 - **Don't tell the obvious:** omit default subtitles under headings, "none yet" boilerplate when Create is visible, and text repeating labels. Keep errors, permission walls, zero-hit search messages, costs, and irreversible warnings.
 - **Identity & craft:** derive look from `docs/design.md`, then repo tokens/CSS, then user instructions (ask if none exist). Match existing look; avoid AI-default templates on new identities.
 
+## Default looks
+
+Unless `docs/design.md` or the request calls for them, avoid the house styles models fall back on: cream or off-white page backgrounds, italic accent words in headlines, "01/02/03" section labels, monospace labels, and pill-shaped buttons. Name patterns like this when briefing design work.
+
 ## UI copy
 
 Marketing sells with one claim and CTA; docs explain neutrally; app chrome uses short action verbs ("Save changes", "Invite teammate"); errors state what happened and what to do. Keep one verb across the flow ("Publish" -> "Published"). Every input has a visible label; put details in `?` tooltips/popovers.
@@ -40,11 +44,11 @@ Marketing sells with one claim and CTA; docs explain neutrally; app chrome uses 
 
 ## Quality floor
 
-`ux:quality-floor`. Fix now on every touched UI slice:
+`ux:quality-floor`. Fix now on every touched slice. Terminal UIs: clear `--help` and errors, meaningful exit codes, output readable without color. Graphical UIs:
 - Contrast >= 4.5:1 body (>= 3:1 large text); visible keyboard focus ring; touch targets >= 44x44px.
 - Visible labels (no placeholder-only inputs; accessible names on icon-only controls); primary actions never hover-only.
 - Respect `prefers-reduced-motion`; catch errors inside the app; use SVG icons, not emoji, for controls.
 
 ## React and UI
 
-`ux:react-and-ui`. Mobile-first, then widen. Keep components thin (delegate complex state/logic to hooks or services behind the entry). Landing first viewport: brand, one headline, one line, CTA, one dominant image.
+`ux:react-and-ui`. Web: mobile-first, then widen. Keep components thin (delegate complex state/logic to hooks or services behind the entry). Landing first viewport: brand, one headline, one line, CTA, one dominant image.

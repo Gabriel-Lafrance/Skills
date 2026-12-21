@@ -14,7 +14,7 @@ Keep the budget and backlog in the
    [review](../review/SKILL.md), and
    [execution remediation](../rules/execution.md#remediation).
 2. Reuse the parent's context and consumed rounds, or take the user's round
-   count (three when none). Select a reviewer under
+   count (three when none). Start only on the user's explicit ask. Select a reviewer under
    [main-context.md](../rules/main-context.md#subagent-roles) and follow its
    [delegation lifecycle](../rules/main-context.md#delegation-lifecycle).
    Reviewers use the [review affinity](../rules/main-context.md#task-affinity)

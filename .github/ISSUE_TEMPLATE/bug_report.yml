@@ -11,8 +11,8 @@ body:
     id: skill
     attributes:
       label: Skill or file
-      description: e.g. `/task`, `skills/rules/code-quality.md`
-      placeholder: /task
+      description: e.g. `/review`, `skills/rules/code-quality.md`
+      placeholder: /review
     validations:
       required: true
   - type: textarea

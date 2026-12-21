@@ -12,18 +12,16 @@ END='<!-- skills:end -->'
 
 # Prints the marker-to-marker block, markers included.
 catalog() {
-  local file name category description
+  local file pack name description
   echo "$START"
-  echo '| Skill | Category | Description |'
+  echo '| Skill | Pack | Description |'
   echo '| --- | --- | --- |'
-  for file in skills/*/SKILL.md; do
+  for file in skills/*/SKILL.md addons/*/*/SKILL.md; do
     name=$(basename "$(dirname "$file")")
-    [[ "$name" == rules ]] && continue
-    category=$(frontmatter_category "$file")
+    pack=core
+    [[ "$file" == addons/* ]] && pack=$(cut -d/ -f2 <<<"$file")
     description=$(frontmatter_description "$file" | tr '\n' ' ' | sed -E 's/^ +| +$//g; s/\|/\\|/g')
-    printf '%s\t%s\t%s\n' "$category" "$name" "$description"
-  done | sort -t$'\t' -k1,1 -k2,2 | while IFS=$'\t' read -r category name description; do
-    printf '| [`/%s`](./skills/%s/SKILL.md) | %s | %s |\n' "$name" "$name" "$category" "$description"
+    printf '| [`/%s`](./%s) | %s | %s |\n' "$name" "$file" "$pack" "$description"
   done
   echo "$END"
 }

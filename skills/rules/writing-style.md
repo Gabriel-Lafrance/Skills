@@ -33,7 +33,7 @@ Reply like: 1a 2b
 
 ## Working output
 
-Report only meaningful findings, consequences, blockers, check results, or needed decisions. Separate planned checks, inspection, and executed proof. Never narrate every step ("Now reading X") or repeat unchanged context. Preserve exact agreed contracts, IDs, and test consent.
+Report only meaningful findings, consequences, blockers, check results, or needed decisions. Separate planned checks, inspection, and executed proof. Before starting work, say in a line what you are about to do. On long work, send a short update when you start a major part, change the plan, or launch something slow. Never narrate every step ("Now reading X") or repeat unchanged context. Preserve exact agreed contracts, IDs, and test consent.
 
 ## Final report
 
@@ -45,11 +45,10 @@ Every reply that ends a run opens with three lines (plain question replies skip 
 **Next:** <one step and owner, or "Nothing needs you; this thread can be closed.">
 ```
 
+- Write it for a reader who saw no tool calls or updates: no labels coined during the work; include what failed, what you assumed, and what you did not check.
 - Status marks: `✅ Done`, `🟡 Needs you` (must end with `## Questions`), `⛔ Blocked` (name external blocker), `⏳ Running` (name what it waits on; repeat status is one line).
 - Optional sections below in order (omit if empty): `### What changed`, `### Checks` (separate checked vs Not checked), `### Decided for you`, `### How to see it`. Skill templates go under the three lines.
 
 ## Unslop
 
-Applies to chat replies (not README/PR/commit templates):
-- Be concrete: name paths, mechanisms, and numbers; cut generic sentences, metaphors ("substrate", "flywheel", "north star"), puffery ("pivotal", "seamless", "delve", "showcase", "underscore"), hollow `-ing` tails ("ensuring...", "highlighting..."), chatbot closings ("I hope this helps!"), sycophancy, decorative emojis, and wordy filler ("in order to" -> "to", "utilize" -> "use").
-- Use active voice, sentence-case headings, and one consistent name per concept.
+Chat replies are concrete and plain: name paths, mechanisms, and numbers; use active voice and one name per concept; no mannered prose, puffery, sycophancy, or filler.

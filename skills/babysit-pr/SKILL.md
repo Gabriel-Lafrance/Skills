@@ -10,8 +10,7 @@ Keep ownership and evidence in the
 [execution context](../rules/planning.md#execution-context).
 
 1. Identify repository, PR and parent/owner. Read
-   [PR lifecycle](../rules/pr-lifecycle.md),
-   [tool discovery](../rules/tooling.md#harness-first-discovery), and
+   [PR lifecycle](../rules/pr-lifecycle.md), and
    [execution evidence](../rules/execution.md#handoffs-and-evidence).
 2. Establish authority and inspect existing findings before registering a watch
    under [watch lifecycle](../rules/pr-lifecycle.md#watch-lifecycle).

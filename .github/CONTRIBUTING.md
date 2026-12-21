@@ -7,19 +7,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## What this repo is
 
-Skills under [`skills/`](../skills/). The always-on contract is
-[`AGENTS.md`](../AGENTS.md) for every harness, including Cursor: a short index
-that points at the rule files in [`skills/rules/`](../skills/rules/SKILL.md). There is no
-Cursor rules copy. An optional Cursor plugin ships the same skills, plus
-[`commands/`](../commands/).
-Pack layout and authoring rules live in [`how-to.md`](../how-to.md). Standards
-for how agents should work live in
-[`skills/rules/code-quality.md`](../skills/rules/code-quality.md) and
-[`skills/rules/code-structure.md`](../skills/rules/code-structure.md), with
-examples beside them. Every skill that writes, plans, or judges code links both files. Chat
-replies follow [`skills/rules/writing-style.md`](../skills/rules/writing-style.md). Do not paste `AGENTS.md` into a
-User Rules box. `/setup-gabriel-skills` writes only a one-line
-`@AGENTS.md` pointer in an app's `CLAUDE.md`, never rule text. It installs the other skills and places `AGENTS.md` where the harness reads it. It does not write ESLint or Prettier.
+Core skills under [`skills/`](../skills/), optional packs under [`addons/`](../addons/), and the always-on contract in [`AGENTS.md`](../AGENTS.md). Users install by giving the repo to an agent, which follows [`INSTALL.md`](../INSTALL.md). Pack layout and authoring rules live in [`how-to.md`](../how-to.md). Standards for how agents should work live in [`code-quality.md`](../skills/rules/code-quality.md) and [`code-structure.md`](../skills/rules/code-structure.md).
 
 ## Before you start
 
@@ -36,20 +24,11 @@ git clone https://github.com/Gabriel-Lafrance/Skills.git
 cd Skills
 ```
 
-There is no build step. Edit skill markdown, then run the pack check (the same script CI runs; it works with the macOS system bash) and smoke-check. After changing a skill description or category, run `bash .github/scripts/build-readme-skills.sh` to regenerate the README catalog.
+There is no build step. Edit skill markdown, then run the pack check (the same script CI runs; it works with the macOS system bash). After changing a skill description, run `bash .github/scripts/build-readme-skills.sh` to regenerate the README catalog.
 
 ```bash
 bash .github/scripts/check-pack.sh
-npx skills@latest add . --list
 ```
-
-`npx skills` can target Claude, Cursor, or both (`-a claude`, `-a cursor`). The
-Cursor plugin is optional and does not add a separate ruleset. People install
-this pack from skills.sh with
-`npx skills@latest add gabriel-lafrance/skills@setup-gabriel-skills -g -y`, then
-`/setup-gabriel-skills`. That skill asks where the skills and `AGENTS.md` go. It does not write
-`AGENTS.md` from memory, ESLint, or Prettier. Installed skills must apply
-`rules/code-quality.md` and `rules/code-structure.md`.
 
 ## How to change skills
 
@@ -59,12 +38,11 @@ this pack from skills.sh with
   Always-on rules live in `skills/rules/`, not in a skill doctrine.
 - The pack holds rules (how things are done, in `skills/rules/`) and skills
   (procedures the user starts). Asking, plain language, execution context,
-  testing, and shipping are rules in `skills/rules/` so `npx skills` installs
-  them. A contract only one skill uses lives in that skill's folder.
+  testing, and shipping are rules in `skills/rules/`. A contract only one skill uses lives in that skill's folder.
 - Teach principles in prose; avoid steering agents with a catalog of concrete
   product examples when the skill should stay principle-first.
 
-See [`how-to.md`](../how-to.md) for folder layout, frontmatter, and publish notes.
+See [`how-to.md`](../how-to.md) for folder layout, packages, and frontmatter.
 
 ### Skill file layout
 
@@ -90,15 +68,12 @@ Output.
 
 ### Change a rule
 
-1. Edit the rule in its file under [`skills/rules/`](../skills/rules/SKILL.md).
+1. Edit the rule in its file under [`skills/rules/`](../skills/rules/).
    Keep cite keys and headings stable so `quality:*`, `structure:*`, and
    `ux:*` links still resolve.
 2. If the **Read when** index or the Rules section changes, edit root
    [`AGENTS.md`](../AGENTS.md). There is no second copy.
-3. Bump the version with `bash .github/scripts/set-version.sh X.Y.Z`. It
-   updates the five plugin manifests and the first line of `AGENTS.md`
-   together.
-4. There is no changelog file. The PR description is the changelog: say what
+3. There is no changelog file. The PR description is the changelog: say what
    changed and why, so a user sent to the merged PRs can follow it.
 
 ## Branch and PR

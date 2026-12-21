@@ -32,7 +32,7 @@ Challenge the premise if evidence shows the requested mechanism will not achieve
 
 Before locking, walk a representative success path and credible failure/adversarial path across touched boundaries (public entry, auth, transforms, persistence, side effects, consumers). Challenge relevant partial completion, timeout, retry, concurrency, bypass, cleanup, or rollout/rollback risks sized to actual risk.
 
-Call work ready only when material choices are resolved, contracts fit consumers, and no blocking fact or contradiction remains. Separate researched facts, user decisions, agent choices, and bounded inferences; carry exact contracts, reasons, invariants, and test acceptances/refusals to the parent. In `/task`, behavioral answers become numbered rules (Rule 1, Rule 2) stating observable outcomes; recommend the smallest authoritative guard.
+Call work ready only when material choices are resolved, contracts fit consumers, and no blocking fact or contradiction remains. Separate researched facts, user decisions, agent choices, and bounded inferences; carry exact contracts, reasons, invariants, and test acceptances/refusals to the parent. For a build, behavioral answers become numbered rules (Rule 1, Rule 2) stating observable outcomes; recommend the smallest authoritative guard.
 
 ## Pause, defer, and stop
 

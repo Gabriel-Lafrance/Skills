@@ -26,13 +26,12 @@ body:
     attributes:
       label: Area
       options:
-        - Guide (/ask-gabriel)
         - Clarify (/grill-me)
         - Specify (/write-ticket)
-        - Build (/task)
+        - Build (AGENTS.md rules)
         - Review and ship (/review, testing and shipping rules)
         - Rules / docs
-        - Toolkit (plugin rules, commands, ESLint, Prettier)
+        - Addons or install
         - Other
     validations:
       required: true
