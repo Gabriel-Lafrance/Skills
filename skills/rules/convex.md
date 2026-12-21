@@ -14,6 +14,8 @@ Open when the repo has a `convex/` folder.
 - Use specific argument/return validators, never `v.any()`.
 - Multiple worktrees need separate local deployments (`npx convex dev --local`) so shared pushes do not wipe indexes.
 
+In review, `Date.now()` or randomness in queries and unbounded `.collect()` or `.filter` scans on growing tables are always reachable blockers.
+
 ## Terminals
 
 Read a running `npx convex dev` terminal for push success before calling Convex MCP or redundant `npx convex`/codegen ([Verify terminals first](tooling.md#verify-terminals-first)). Cite terminal output directly.

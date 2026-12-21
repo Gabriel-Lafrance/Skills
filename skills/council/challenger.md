@@ -2,7 +2,7 @@
 
 ## Model and routing
 
-Use **Codex Astra 6.2 at `xhigh`** ([task affinity](../rules/main-context.md#task-affinity)). Resolve that exact release from the live catalog; never substitute Sol or another release. In T3 Code, pass `target.model` and `target.options.reasoningEffort: "xhigh"` via `delegate_task` in fresh context; record requested vs effective settings and report unavailable controls.
+Use **Codex Astra 6.3 at `xhigh`** ([task affinity](../rules/main-context.md#task-affinity)). Resolve that exact release from the live catalog; never substitute Sol or another release. In T3 Code, pass `target.model` and `target.options.reasoningEffort: "xhigh"` via `delegate_task` in fresh context; record requested vs effective settings and report unavailable controls.
 
 ## Brief and scope
 

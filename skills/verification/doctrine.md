@@ -8,7 +8,7 @@ Apply [verification scope](../rules/execution.md#verification-scope) and [Git sy
 
 ## Proof standards
 
-- **Headless E2E first:** drive real programmatic interfaces (API, RPC, CLI, queue, webhook), not UI clicks; reserve browser driving for UI-specific claims or flows with no programmatic surface. No test-only endpoints or seeded shortcuts past the step under test.
+- **Headless E2E first:** drive real public interfaces (API, CLI, library surface, protocol, queue, binary), not UI clicks; reserve UI driving for UI-specific claims or flows with no programmatic surface. No test-only endpoints or seeded shortcuts past the step under test.
 - Verify the full chain: input, server, storage, side effects (rows, jobs, emails, twin calls, files), and reload for UI.
 - Replace external services with [digital twins](../rules/testing.md#digital-twins) via base-URL swaps; disclose unmodeled stand-in gaps.
 - Bug fixes get a before/after control when cheap; suspect observation errors first on failure (wrong port, stale build, bad twin route).

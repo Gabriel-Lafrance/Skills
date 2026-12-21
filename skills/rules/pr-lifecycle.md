@@ -21,7 +21,7 @@ over work already requiring a decision. Reuse [remediation](execution.md#remedia
 and [review modes](../review/contract.md#modes) rather than starting a new build
 for every wake.
 
-Find the watch tool under [harness-first discovery](tooling.md#harness-first-discovery); in T3 Code, open [t3-code.md](t3-code.md#pr-watch). Add no second watcher or parallel polling loop. If no permitted watch exists, report a bounded current snapshot and the missing capability. Use a supported bounded fallback only when its tools and schedule are authorized. Never promise future monitoring from a finished turn.
+Use the harness watch tool; in T3 Code, open [t3-code.md](t3-code.md#pr-watch). Add no second watcher or parallel polling loop. If no permitted watch exists, report a bounded current snapshot and the missing capability. Use a supported bounded fallback only when its tools and schedule are authorized. Never promise future monitoring from a finished turn.
 
 On a wake, read current state again, reconcile registration status, and assess
 the latest remote head. Re-register only if this owner is still continuing the
@@ -46,32 +46,3 @@ branch is current. Optional/advisory bots are evidence to judge, not authority
 to override repository requirements or material findings.
 
 Recheck head before the final readiness report. If it moved, recheck under [handoffs and evidence](execution.md#handoffs-and-evidence) and reassess the new head. Unknown mergeability, pending/missing required checks, missing permissions, unresolved material findings or stale acceptance are pending/blocked, never ready. Report current conditions, remaining blockers, watch cleanup, and that the PR remains unmerged. This read-only report does not mark a draft ready for review or merge it.
-
-## Intent-aware takeover
-
-Use only when the user asks to take over, revive, or assess an old PR. Ordinary
-branch synchronization stays [Git sync only](execution.md#git-sync-only).
-
-Pin the original PR's base/head and current target revision; protect dirty and
-unrelated work. Read the original problem, discussion, commits, prior findings
-and acceptance evidence. Inspect current implementations and affected consumers,
-including intervening architectural and security/data invariants. File overlap
-and a clean rebase do not establish semantic relevance. Determine whether the
-problem still exists, was solved elsewhere, became obsolete, or needs a
-different implementation under current contracts.
-
-Recommend **continue**, **rework**, or **closure** with concrete evidence,
-remaining uncertainty, source PR/authors, intended destination branch/base,
-and required authority. If only an assessment was requested, stop there. A
-closure recommendation closes nothing. Takeover grants no automatic force
-push, base change, merge, source-PR closure, scope expansion, or comment.
-
-For authorized continuation, preserve original authorship and provenance when
-carrying commits forward; put new fixes in separate commits and credit the
-original PR in any authorized replacement PR. Verify identities before adding
-human coauthor trailers; never guess or rewrite attribution. Run the selected
-build skill's [ready-ticket preflight](execution.md#ready-ticket-preflight)
-with the updated intent and existing test decisions, then scoped checks and
-[shipping](shipping.md) only within existing authorization. Compare the carried
-changes with the original (range-diff when applicable), inspect the final diff
-against the actual target base, and renew affected evidence.

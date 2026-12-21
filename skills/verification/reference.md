@@ -2,9 +2,9 @@
 
 ## Tools
 
-Follow [harness-first discovery](../rules/tooling.md#harness-first-discovery), then:
+Use the most direct tool available:
 1. **Programmatic headless E2E & twins:** repo E2E harness, API/RPC/CLI commands, PTY/expect scripts, seed commands, local [digital twins](../rules/testing.md#digital-twins) via base-URL swaps. Convex: `npx convex run` + `npx convex logs` (Convex MCP permitted here).
-2. **UI E2E (UI-specific claims or no programmatic surface):** repo Playwright/Cypress or scratch `npx` Playwright from OS temp.
+2. **UI E2E (UI-specific claims or no programmatic surface):** the stack's UI driver (repo Playwright/Cypress or scratch Playwright from OS temp for web; simulator, emulator, or desktop driver otherwise).
 
 ## Repository test suites
 
@@ -19,8 +19,11 @@ Pick only moves proving the bounded claim; prefer headless E2E + [digital twins]
 - **Worker / queue / cron:** trigger immediately, verify side effect and single log run, test failing input retry/dead-letter, test overlapping runs, check schedule config.
 - **Webhook / integration:** point at local [digital twin](../rules/testing.md#digital-twins), replay signed sample webhook, reject bad signature, deliver twice for one effect.
 - **CLI / script:** run against sample project; check exit code, output, written files, and untouched-file diff.
+- **Library / SDK:** consume the public API from a scratch project; check results, errors, and compatibility.
+- **Native / systems / embedded:** build and run the binary or firmware on the target, emulator, or hardware-in-the-loop; run the toolchain's sanitizers or race detector.
+- **Game / simulation / real-time:** replay a fixed seed and inputs headless; compare state or golden artifacts and check the frame or latency budget.
 - **Bug fix:** show pre-fix failure control then post-fix pass.
-- **Ordering / concurrency / state machine:** run project-local formal verify skill if present (read TLA+ with `/statechart`), else record inconclusive gap and name `/create-formal-verification-skill`.
+- **Ordering / concurrency / state machine:** run project-local formal verify skill if present (read TLA+ with `/statechart`), else record inconclusive gap and name `/formal-verification`.
 
 ## Recipe template
 

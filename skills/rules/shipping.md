@@ -1,6 +1,6 @@
 # Shipping
 
-Applies whenever cutting a branch or creating/updating a GitHub PR. Templates and Change diagram rules: [shipping-templates.md](shipping-templates.md). Nested `/task` delegates shipping to its parent.
+Applies whenever cutting a branch or creating/updating a GitHub PR. Templates and Change diagram rules: [shipping-templates.md](shipping-templates.md). A delegated child leaves shipping to its parent.
 
 ## Branch names
 
@@ -10,6 +10,7 @@ Applies whenever cutting a branch or creating/updating a GitHub PR. Templates an
 
 ## Shipping rules
 
+- A request to commit means commit **and push**: the request authorizes the push of that branch.
 - Never commit, push, or force-push to `main`, `master`, `dev`, or the default branch (exception: [solo repos](#solo-repos)).
 - A new branch must never track a protected branch (`origin/dev`, `origin/main`, `origin/master`). Push only `HEAD:refs/heads/<new-branch>`.
 - Show the complete PR title and body and wait for approval before creating, unless whole-stack publishing is authorized.
@@ -18,18 +19,19 @@ Applies whenever cutting a branch or creating/updating a GitHub PR. Templates an
 
 ## Solo repos
 
-If repo `AGENTS.md` says `Shipping: solo, push to main` (or user says so for one run): commit on default branch, sync if behind, pass the [review loop gate](#review-loop-gate) and [CI mirror](#ci-mirror), then `git push origin HEAD:refs/heads/<default>`. Never force-push.
+If repo `AGENTS.md` says `Shipping: solo, push to main` (or user says so for one run): commit on default branch, sync if behind, pass the [CI mirror](#ci-mirror), then `git push origin HEAD:refs/heads/<default>`. Never force-push.
 
 ## Stacked pull requests
 
 An explicit request like "implement all children and open stacked PRs" authorizes branches, scoped commits, pushes, and draft PRs (unless ready-for-review was requested) for that set without repeating publish questions (show each title/body first). Excludes merging, force-pushing, and tracker status changes.
 - Use each child's ticket ID/kind; first PR targets the integration branch, dependent PRs target their predecessor's branch.
 - Review/describe only the child's delta against its PR base; link child, parent, prerequisite PRs, and stack position in Notes.
+- Implementing a parent's children: read parent, children, dependencies, existing branches and PRs, and decisions; reuse finished work; cut each child branch from its prerequisite base; verify each against its own base, fixing failures before dependents; then check a tree holding all children. A plan's proposed tests authorize none.
 - Every PR in the stack passes its checks before dependent PRs are included or merged; reuse existing PRs on resume; if an ancestor changes or merges, refresh descendants and recheck without force-pushing. Return a summary table of child tickets, PR URLs, branches, and bases.
 
-## Review loop gate
+## Risky changes and the review loop
 
-Every tracked-file change reaches `main` through a review loop once at the end, never on draft pushes. When marking ready-for-review or merging into `main`, ask whether to run [`/review-loop`](../review-loop/SKILL.md) (default 3 rounds under [review budget](../review/contract.md#review-budget)); never start unasked. Skip for clean [Git sync](execution.md#git-sync-only) merges and PR metadata edits; reuse if the exact diff is already covered (focused round for later edits). Merging still requires user approval.
+Risky: auth, permissions, money, data migration or persisted formats, concurrency, public contracts, or anything hard to roll back. Name the risk in the PR (or in the reply when there is no PR) and ask whether the user wants a review loop to confirm it works. [`/review-loop`](../review-loop/SKILL.md) runs only on that yes or an explicit ask (3 rounds under [review budget](../review/contract.md#review-budget)). Merging requires user approval.
 
 ## CI mirror
 
@@ -38,6 +40,6 @@ Inspect repo instructions, hooks, CI jobs, and required checks. Run mandatory lo
 ## Process
 
 1. **Inspect git:** fetch base; check `git status`, branch, remotes/base, ahead/behind, diff summary. Stop if no commits ahead; sync under [Git sync only](execution.md#git-sync-only) if behind; commit only authorized scoped changes if dirty.
-2. **Lock type and ticket:** use [questions](shipping-templates.md#questions-and-announcements) unless already clear.
+2. **Lock type and ticket:** ask for change type and ticket ([Asking the user](writing-style.md#asking-the-user)) unless already clear.
 3. **Branch and push:** announce branch in Locked in; create standalone branch without tracking protected refs (`git switch --no-track -c <new-branch> <base-sha>`, or `git branch --unset-upstream` on existing local branch). Pass [CI mirror](#ci-mirror), confirm upstream is unset or `origin/<new-branch>`, then `git push -u origin HEAD:refs/heads/<new-branch>`. Never force-push.
-4. **Draft & publish:** unless whole-stack publishing is authorized, ask the [draft/publish question](shipping-templates.md#questions-and-announcements). Build title/body with [body template](shipping-templates.md#body-template), show full draft, and on approval create/update PR via harness PR tool or `gh`. Return PR URL; leave Linear comments/status untouched.
+4. **Draft & publish:** unless whole-stack publishing is authorized, ask whether to publish, draft, or stop at the branch. Build title/body with [body template](shipping-templates.md#body-template), show full draft, and on approval create/update PR via harness PR tool or `gh`. Return PR URL; leave Linear comments/status untouched.

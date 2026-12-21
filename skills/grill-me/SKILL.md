@@ -24,8 +24,8 @@ Stress-test the request until consequential decisions fit together across the af
 
 ### If a parent already owns the next step
 
-Follow [nested capabilities](../rules/planning.md#nested-capabilities): return changed decisions, reasons, and remaining gaps to the parent (`/write-ticket` finishes ticket; execution skill continues).
+Follow [nested capabilities](../rules/planning.md#nested-capabilities): return changed decisions, reasons, and remaining gaps to the parent (`/write-ticket` finishes ticket; the build continues).
 
 ### If this is a user one-off
 
-Stop after shared understanding unless the user asks for the next step (for an authorized build, route to `/task` carrying settled decisions and test refusals).
+Stop after shared understanding unless the user asks for the next step (an authorized build carries settled decisions and test refusals).

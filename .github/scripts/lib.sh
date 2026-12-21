@@ -26,11 +26,3 @@ frontmatter_fields() {
     END { if (done) printf "%s\n%d\n", name, desc }
   ' "$1"
 }
-
-# Prints the frontmatter category value.
-frontmatter_category() {
-  awk '
-    NR > 1 && $0 == "---" { exit }
-    /^category:/ { sub(/^category:[ \t]*/, ""); print }
-  ' "$1"
-}

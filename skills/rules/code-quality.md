@@ -1,46 +1,44 @@
 # Code quality
 
-Cite keys: `quality:` + heading/rule. Applies with [code-structure.md](code-structure.md). UI: [user-experience.md](user-experience.md#react-and-ui). Syntax, style, naming, console, and import checks belong in linters.
+Cite keys: `quality:` + name. Applies to every language and target, with [code-structure.md](code-structure.md). Write idiomatic code for the stack at hand; formatting, naming, and import rules belong in its linters. UI code also follows [user-experience.md](user-experience.md#react-and-ui).
 
 ## Checklist
 
 - [ ] `quality:keep-it-simple` ([keep-it-simple.md](keep-it-simple.md)) and `quality:strong-foundation` ([strong-foundation.md](strong-foundation.md))
-- [ ] `quality:fail-fast`, `quality:types-tell-the-truth`, `quality:safe-to-retry`, `quality:subtract-first`, `quality:reuse-env`, `quality:no-dead-code`
-- [ ] `quality:verify-terminals-first` ([tooling.md](tooling.md#verify-terminals-first)) and [code-structure.md](code-structure.md)
+- [ ] `quality:fail-fast`, `quality:types-tell-the-truth`, `quality:safe-to-retry`, `quality:owned-resources`, `quality:trust-boundary`
+- [ ] `quality:subtract-first`, `quality:reuse-env`, `quality:no-dead-code`, `quality:honest-names`
+- [ ] `quality:verify-terminals-first` ([tooling.md](tooling.md#verify-terminals-first)) and the [structure checklist](code-structure.md#checklist)
 
 ## Named principles
 
-- **Keep jobs apart (SoC):** separate UI, domain, and I/O modules.
-- **One altitude (SLAP):** coordinate or do detail work, not both.
-- **Light to read (Minimize reader load):** few layers, no hidden state ([keep-it-simple.md](keep-it-simple.md#while-you-shape-it)).
-- **Read or write, not both (CQS):** mutate state or return data, never both.
-- **Fail fast (Fail Fast):** validate at boundaries; trust types inside.
-- **Subtract first (Subtract before you add):** delete dead weight before adding ([keep-it-simple.md](keep-it-simple.md#before-you-add)).
-- **Leave it cleaner (Boy Scout Rule):** touched files end cleaner, behavior unchanged.
-- **Related together (Cohesion / Law of Demeter):** colocate what changes together; avoid `a.b.c` chains.
-- **Safe to retry (Idempotency):** rerun/resume reaches the same state; key side effects first.
-- **Explicit flow (PoLA):** visible control flow, honest names, no surprising side effects.
-- **Trust the server (Never trust the client):** enforce auth, ownership, money, and permissions on server writes.
-- **Types tell the truth (Make illegal states unrepresentable):** no contradictory bags, `any`, or unsafe `as` casts.
+- **SOLID:** one reason to change, extend through seams, substitutable implementations, narrow interfaces, depend on abstractions.
+- **One abstraction for similar things (DRY).**
+- **Settled patterns first:** reuse what the repo or ecosystem already decided, when it suits the need.
+- **Keep jobs apart (SoC):** a pure domain core; I/O and presentation at the edges.
+- **One altitude (SLAP):** a function coordinates or does detail work.
+- **High cohesion, low coupling (Law of Demeter).**
+- **Read or write, not both (CQS).**
+- **Explicit flow (PoLA):** visible control flow, honest names, unsurprising effects.
+- **Safe to retry (Idempotency):** rerun or resume reaches the same state.
+- **Owned resources (RAII):** memory, handles, locks, and tasks have one owner and a deterministic release; synchronize shared state and bound queues.
+- **Trust boundary (least privilege):** the owner of the data enforces access ([Authority](code-structure.md#authority)).
+- **Root cause (repro first):** reproduce, then fix the cause.
+- **Attack the premise:** when one check keeps failing, change the approach.
+- **Encode the lesson:** turn a repeated mistake into a type, lint, or check.
+- **Leave it cleaner (Boy Scout rule):** touched code ends better, behavior unchanged.
 
 ### Fail fast
 
-At boundaries (requests, env, external APIs, DB rows), validate, parse into a domain type, and throw. Inside, trust the type and drop redundant checks. Keep domain logic pure and free of transport/SDK types.
+Parse, don't validate: at each boundary (network, file, IPC, FFI, CLI, env, device, database) turn input into a domain type or fail in the language's error idiom. Inside, trust the type.
 
 ### Types tell the truth
 
-- Model mutually exclusive states as discriminated unions (`{ kind: "open" } | { kind: "done"; at: Date }`), never contradictory booleans/optionals.
-- Exhaustive `switch` (`never` default); brand distinct IDs; derive from existing schemas (Convex, OpenAPI).
-- Parse untyped external data instead of `as` casts; use `switch`, `Map`, or `Object.hasOwn` for dynamic key lookups.
+Make illegal states unrepresentable: sum types, exhaustive matching, distinct ID types, types derived from schemas. Justify every escape hatch (`any`, unsafe casts, `unsafe` blocks).
 
-## Mechanical rules
+## Mechanical caps
 
-Syntax, formatting, import sorting, console bans, and complexity caps belong in linters (oxlint/ESLint/TS/Knip). Where uncovered: guard clauses and complexity <= 6 ([static-checks.md](../review/static-checks.md#cyclomatic-complexity-cap-of-6)), DRY, delete dead code ([Knip](../review/static-checks.md#knip-no-dead-code)), throw at boundaries (no Result bags unless stack-required), OOP depth <= 2, update names on rename. Convex: [convex.md](convex.md#naming-and-files).
-
-## Cohesive exports
-
-Limit responsibilities per file, not export count; export related operations/types, keep collaborators private, split when owners differ ([code-structure.md](code-structure.md#responsibility-boundaries)).
+Where linters leave a gap: guard clauses, cyclomatic complexity <= 6 ([static-checks.md](../review/static-checks.md#cyclomatic-complexity-cap-of-6)), inheritance depth <= 2, no [dead code](../review/static-checks.md#dead-code), names updated on rename, idiomatic errors (`quality:idiomatic-errors`). Convex: [convex.md](convex.md#naming-and-files).
 
 ## Reuse env vars
 
-Before adding/reading an env var: list existing vars (`.env*`, `process.env`/`import.meta.env`, `convex env list`/`vercel env ls`), match by job/value, and map library names in code (`process.env.SITE_URL`). Add a new name only if none exists.
+Before adding an env var or config key, search what exists (`.env*`, config files, code reads, platform settings) and reuse the one with the same job.

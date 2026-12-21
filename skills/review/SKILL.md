@@ -1,12 +1,12 @@
 ---
 name: review
-description: Use when the user asks to review, check, or audit a branch, a diff, or a PR, or a build reaches its review gate. Repeated review and fix rounds go to review-loop.
+description: Use when the user asks to review, check, or audit a branch, a diff, or a PR. Repeated review and fix rounds go to review-loop.
 category: Code
 ---
 
 # Review
 
-Locate the change via [selective navigation](../rules/main-context.md#selective-navigation), then read the implementations needed to judge it.
+Locate the change from its paths, signatures, and callers, then read the implementations needed to judge it.
 
 ## Read when
 
@@ -30,7 +30,7 @@ Locate the change via [selective navigation](../rules/main-context.md#selective-
 3. Run Standards pass and Spec pass over the whole diff with evidence.
 4. Report stable finding IDs and `Fix now` / `Follow-up` / `Optional nit` in chat.
    - **Parent owns next step:** return findings to orchestrator ([nested capabilities](../rules/planning.md#nested-capabilities)).
-   - **User one-off:** stop after reporting; if fixes were requested, hand off to `/review-loop` (1-round budget).
+   - **User one-off:** stop after reporting; if fixes were requested, fix them in one pass under [remediation](../rules/execution.md#remediation). A review loop needs an explicit ask.
 
 ## GitHub PR
 

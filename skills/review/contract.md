@@ -29,20 +29,20 @@ For touched user flows, trace entry context through each changed action to resul
 ### Blocker vs follow-up
 
 Cite violations as **plain (Classic)** with cite key in **Rule**:
-- **Blockers (Fix now / Blocking):** unmet Spec/Done-when; `quality:fail-fast` (bad input past boundary or redundant inner re-check); `quality:safe-to-retry` (replay/resume duplicates side effects); `quality:trust-the-server` (UI-only guard or missing auth/ownership/tenant check); `quality:types-tell-the-truth` (`any`, `v.any`, contradictory bags, unsafe casts, non-exhaustive matches on public surfaces); `quality:honest-names` (stale filename/export/symbol after scope move); `quality:reuse-env` (new env var synonym); `structure:folders` / `structure:responsibility-boundaries` (new files dumped as mixed siblings or incoherent jobs); `quality:strong-foundation` (named area of modularity shipped hardcoded, or special case bolted onto an existing seam); `quality:keep-it-simple` (unrequested ceremony or one-caller pass-through wrappers); `quality:subtract-first` (new path added beside dead code); `quality:no-dead-code` / `quality:cyclomatic-cap` (> 6 paths) / `quality:throw-at-boundaries` (Result bags unless stack-required) / `quality:oop-depth-cap` (> 2) introduced in the diff; PR extras (body vs diff mismatch, unresolved Blocking historical thread, migration with no backfill path, breaking public API without caller updates).
+- **Blockers (Fix now / Blocking):** unmet Spec/Done-when; `quality:fail-fast` (bad input past boundary or redundant inner re-check); `quality:safe-to-retry` (replay/resume duplicates side effects); `quality:trust-boundary` (caller-only guard or missing auth/ownership/tenant check); `quality:owned-resources` (leak, data race, or unbounded growth); `quality:types-tell-the-truth` (`any`, `v.any`, contradictory bags, unsafe casts, non-exhaustive matches on public surfaces); `quality:honest-names` (stale filename/export/symbol after scope move); `quality:reuse-env` (new env var synonym); `structure:folders` / `structure:responsibility-boundaries` (new files dumped as mixed siblings or incoherent jobs); `quality:strong-foundation` (named area of modularity shipped hardcoded, special case bolted onto an existing seam, or similar logic copied instead of abstracted); `quality:keep-it-simple` (unrequested ceremony or one-caller pass-through wrappers); `quality:subtract-first` (new path added beside dead code); `quality:no-dead-code` / `quality:cyclomatic-cap` (> 6 paths) / `quality:idiomatic-errors` (errors outside the language's idiom) / `quality:oop-depth-cap` (> 2) introduced in the diff; PR extras (body vs diff mismatch, unresolved Blocking historical thread, migration with no backfill path, breaking public API without caller updates).
 - **Follow-ups:** minor recoverable defects, untouched pre-existing debt (`structure:prior-mistakes`), optional cleanup, unrequested obvious area-of-modularity notes.
 
 Prefer direct guards at the state-owning boundary over extra coordination (queues/locks/retries require concrete evidence).
 
 ### Test claim review
 
-Judge tests backing acceptance claims against [No tautological tests](../rules/testing.md#no-tautological-tests) (two-edit test), [authoring gate](../rules/testing.md#authoring-gate), [junk patterns](../rules/testing.md#junk-patterns), and [retention bar](../rules/testing.md#retention-bar). Flag any unit test written after implementation under [no unrequested tests](../rules/no-unrequested-tests.md). Judge mocks and [digital twins](../rules/testing.md#digital-twins) by what behavior they hide. Recommend the smallest owner-boundary fix without granting test-edit authority; missing [repeatable artifact](../rules/testing.md#repeatable-artifact) is an evidence gap.
+Judge tests backing acceptance claims against the [test quality bar](../rules/testing.md#test-quality-bar). Flag any unit test written after implementation under [no unrequested tests](../rules/no-unrequested-tests.md). Judge mocks and [digital twins](../rules/testing.md#digital-twins) by what behavior they hide. Recommend the smallest owner-boundary fix without granting test-edit authority; missing [repeatable artifact](../rules/testing.md#repeatable-artifact) is an evidence gap.
 
 Check dead code and complexity on changed surfaces per [static-checks.md](static-checks.md) and [verification scope](../rules/execution.md#verification-scope).
 
 ## Review budget
 
-A review loop starts **only** when the user asks (default **3 rounds**, or the user's number). Each initial, remediation, or full-rescan pass is one round (parallel passes on one tree = one round; transport retries/errors do not count). After fixes, review only named findings, direct regressions, and new surface. Stop clean when blockers are resolved/waived and checks pass; follow-ups and nits buy no rounds.
+A review loop starts **only** when the user explicitly asks (**3 rounds**, or the number they name). Each initial, remediation, or full-rescan pass is one round (parallel passes on one tree = one round; transport retries/errors do not count). After fixes, review only named findings, direct regressions, and new surface. Stop clean when blockers are resolved/waived and checks pass; follow-ups and nits buy no rounds.
 
 ### Scope fence
 
@@ -54,11 +54,11 @@ Stop immediately and report if: diff > ~5,000 changed lines, an unplanned migrat
 
 ### Round count
 
-At budget exhaustion or impasse, report rounds used, unresolved IDs, evidence, and next decision. After default 3 rounds with unresolved blockers, ask the user ([Asking the user](../rules/writing-style.md#asking-the-user)) to stop or continue to round 5 (after 5, user names exact rounds). Nothing raises the cap automatically.
+At budget exhaustion or impasse, stop and report rounds used, unresolved IDs, evidence, and next decision. More rounds run only when the user explicitly asks and names how many.
 
 ## Evidence bar
 
-Runtime/hardening blockers require: (1) reachable trigger, (2) concrete evidence (diff, path walk, rule, signal), (3) material correctness/security/data/availability/acceptance impact, (4) smallest authoritative fix. Always reachable: missing auth/ownership/tenant check on public writes, UI-only guard, replay/double-submit duplication, `Date.now()`/randomness in queries, un-awaited DB writes, unbounded `.collect()`/`.filter` scans on growing tables, swallowed boundary errors, secrets in diff.
+Runtime/hardening blockers require: (1) reachable trigger, (2) concrete evidence (diff, path walk, rule, signal), (3) material correctness/security/data/availability/acceptance impact, (4) smallest authoritative fix. Always reachable: missing auth/ownership/tenant check on writes, caller-only guard, replay/double-submit duplication, dropped async work, data races, leaked resources, unbounded work on hot paths, swallowed boundary errors, secrets in diff. Convex: [convex.md](../rules/convex.md#queries-validators-deployments).
 
 ## Finding record
 
@@ -75,8 +75,8 @@ Stable ID: `axis-rule-location` (fold same root cause into one record; keep IDs 
 
 For focused low-risk work, report scope, findings, checks, and evidence limits concisely without empty tables. For substantial/high-risk or full reviews, output:
 - `## Standards findings` (finding records)
-- `## Principles & architecture sweep` (mark checked areas `clear | finding | none`: KISS, SoC, Fail Fast, Idempotency, Authority, Types, Honest names, Env reuse, Folders, Cheap reads, Prior mistakes)
-- `## Correctness hunt` (`clear | finding | none`: identity, ownership/tenant, client-only guard, replay, race, un-awaited write, swallowed error, null/empty/off-by-one, stale caller, secrets)
+- `## Principles & architecture sweep` (mark checked areas `clear | finding | none`: KISS, SOLID, DRY, SoC, Fail Fast, Idempotency, Resources, Authority, Types, Honest names, Env reuse, Folders, Cheap reads, Prior mistakes)
+- `## Correctness hunt` (`clear | finding | none`: identity, ownership/tenant, caller-only guard, replay, race, dropped async work, resource leak, swallowed error, null/empty/off-by-one, stale caller, secrets)
 - `## Spec matrix` (Done-when / rules / touched UI states / unchanged behavior: `met | gap | none`)
 - `## PR extras` (GitHub PR only: Body vs diff, Historical thread, Migration/backfill, Breaking public API)
 

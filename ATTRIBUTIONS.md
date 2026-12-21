@@ -1,33 +1,32 @@
 # Attribution
 
-The visibility skills (`write-seo-article`, `mine-gsc-queries`, `setup-ai-discovery`, `teardown-competitor-llms`, `aeo-audit`) and shared rule file (`skills/rules/visibility.md`) use original wording for this pack (checked on 2026-11-28), synthesizing public workflow notes from Andrei Saioc (`@asaio87`, GSC-linked SEO article workflow), Jake Ward (`@jakezward`, GSC custom RE2 regex filters), Hridoy Reh (`@hridoyreh`), Rubel (`@builtwithrubel`), and Ron Chumaceiro (`@ronchumaceiro`) on Brave/Bing submission, Jam (`@spreadjam`, DIY AEO checklist via `@vinikloppel`, vendor pitch omitted), Waqas (`@googlewaqas`, competitor `/llms.txt` teardown), and the community [`llmstxt.org`](https://llmstxt.org/) convention. Platform claims are checked against primary vendor documentation and unverified heuristics are labeled explicitly in `skills/rules/visibility.md`. No upstream skill text or tool pitch is vendored.
+The visibility skills (`write-seo-article`, `mine-gsc-queries`, `setup-ai-discovery`, `teardown-competitor-llms`, `aeo-audit`) and shared rule file (`addons/seo/rules/visibility.md`) use original wording for this pack (checked on 2026-11-28), synthesizing public workflow notes from Andrei Saioc (`@asaio87`, GSC-linked SEO article workflow), Jake Ward (`@jakezward`, GSC custom RE2 regex filters), Hridoy Reh (`@hridoyreh`), Rubel (`@builtwithrubel`), and Ron Chumaceiro (`@ronchumaceiro`) on Brave/Bing submission, Jam (`@spreadjam`, DIY AEO checklist via `@vinikloppel`, vendor pitch omitted), Waqas (`@googlewaqas`, competitor `/llms.txt` teardown), and the community [`llmstxt.org`](https://llmstxt.org/) convention. Platform claims are checked against primary vendor documentation and unverified heuristics are labeled explicitly in `addons/seo/rules/visibility.md`. No upstream skill text or tool pitch is vendored.
 
 The UI craft, mobile WebView, animation, prototyping, and UI stress-testing skills and rules are adapted from
 [emilkowalski/skills at 64eb3de](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c)
 (MIT, copyright 2026 Emil Kowalski), checked on 2026-11-28. The upstream
 [MIT license notice](third-party/emilkowalski-skills-LICENSE.txt) is retained
-under `third-party/`, bundled as [skills/rules/emilkowalski-skills-LICENSE.txt](skills/rules/emilkowalski-skills-LICENSE.txt),
-and shipped as `LICENSE.txt` inside each of the 9 adapted skill directories so
-standalone `npx skills` installs carry the notice.
+under `third-party/`, bundled as [addons/ui/rules/emilkowalski-skills-LICENSE.txt](addons/ui/rules/emilkowalski-skills-LICENSE.txt),
+and shipped as `LICENSE.txt` inside each of the 4 adapted skill directories so
+copied installs carry the notice.
 
-- **Adapted workflow skills (9):** `animate`, `choreograph`, `gestures`,
-  `review-animations`, `improve-animations`, `find-animation-opportunities`,
-  `remove-animations`, `prototype`, and `break-ui`. Skill text and supporting
+- **Adapted workflow skills (4):** `animate` (including its choreography and
+  gesture guides), `review-animations` (including its audit, opportunity, and
+  removal modes), `prototype`, and `break-ui`. Skill text and supporting
   references (`RECIPES.md`, `STANDARDS.md`, `AUDIT.md`, `PLAN-TEMPLATE.md`,
   `PICKER.md`, `CATALOG.md`) are adapted to this pack's anatomy, review
   contract (`Fix now` / `Follow-up` / `Optional nit`, stable IDs, no findings
   cap, Sol 6.2 `xhigh` reviewer pin), stateless-by-default planning, delegation
   rules, temporary scaffold cleanup, and no-unrequested-tests contract.
-- **Synthesized rules (`skills/rules/`):** `ui-craft.md` (non-overlapping UI
+- **Synthesized rules (`addons/ui/rules/`):** `ui-craft.md` (non-overlapping UI
   polish, typography, translucent surfaces, and component micro-interactions
   from `emil-design-eng`, `apple-design`, and `ui-cheatsheet.md`),
   `mobile-web.md` (`mobile-native` plus condensed platform-agnostic mobile
   motion, gesture, scroll, and haptics principles from `animate-expo` tailored
   for mobile web, PWAs, and Tauri mobile WebViews), `animation-performance.md`
   (`animation-performance` plus list virtualization from
-  `performance-cheatsheet.md`), and `animation-vocabulary.md` (the 12-category
-  motion glossary).
-- **Not included:** `ask-emil` (covered by `ask-gabriel` and `AGENTS.md`),
+  `performance-cheatsheet.md`).
+- **Not included:** `ask-emil` (covered by `AGENTS.md`),
   `learn-taste` (covered by `ux:blend-edits` on `docs/design.md`),
   `write-swift`, `ask-sonner`, `pick-ui-library`, and React Native / Expo APIs
   from `animate-expo`.
@@ -47,8 +46,9 @@ and [backnotprop/pstack at 940b566](https://github.com/backnotprop/pstack/tree/9
   files, about 3.6 MB) is not vendored; how to run it and re-vendor lives in
   `skills/statechart/reference.md`. Skill text is rewritten to this pack's
   anatomy and stays explicit-start (`disable-model-invocation: true`).
-- `create-formal-verification-skill` and
-  `maintain-formal-verification-skill`: adapted with light edits. Generated
+- `formal-verification`: merged and condensed from upstream
+  `create-formal-verification-skill` and
+  `maintain-formal-verification-skill`. Generated
   project skills land in the skill root the target repo already uses instead
   of upstream's fixed `.cursor/skills/` path.
 - `verification` and `skills/rules/testing.md`: proof standards, the recipe,
@@ -65,8 +65,7 @@ and [backnotprop/pstack at 940b566](https://github.com/backnotprop/pstack/tree/9
 PR lifecycle and harness refinements use original wording informed by
 [t3dotgg/tstack at 7de017b](https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills),
 checked on 2026-10-26: `babysit-pr` (parent-owned watch and cleanup), `sol-loop`
-(finite review rounds), `modernize` (intent before branch refresh), `takeover`
-(authorship and current relevance), and `file-pr` (problem and outcome first).
+(finite review rounds), and `file-pr` (problem and outcome first).
 The pack retains its own review, permissions, no-force-push and draft shipping
 contracts. No upstream orchestration script or full skill is vendored. The
 upstream [MIT license notice](third-party/tstack-LICENSE.txt) is retained
@@ -78,7 +77,7 @@ panel, independent read-only feedback, ratings and round reporting. Our version
 uses a fixed four-provider xhigh panel, finite budget, evidence and finding rules,
 test consent, and explicit authority for corrections and PR writes. The existing
 tstack MIT notice above covers this adaptation; no full upstream skill is
-vendored. Current upstream has no standalone hillclimb skill.
+vendored.
 
 The Evaluation variant and UI comparison refinements also draw on Theo's
 [Agents Sucked At UI (Until Today)](https://www.youtube.com/watch?v=xq0eB8vxeqk),
@@ -111,4 +110,4 @@ Provenance for maintainers, not agent workflow instructions. The UX integration 
 - [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/e3d624baaf29dc1fc645aff3e38f03e564d2d6b1/command.md): state, navigation, keyboard, and focus checks. [MIT](https://github.com/vercel-labs/web-interface-guidelines/blob/e3d624baaf29dc1fc645aff3e38f03e564d2d6b1/LICENSE), copyright 2025 Vercel Labs.
 - [Anthropic frontend-design](https://github.com/anthropics/skills/blob/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4/skills/frontend-design/SKILL.md): brief, visual hierarchy, type, spacing, and rendered critique. [Apache 2.0](https://github.com/anthropics/skills/blob/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4/skills/frontend-design/LICENSE.txt).
 
-Add-ons in [`scripts/addons.txt`](./scripts/addons.txt) are not adapted or vendored. `scripts/install.sh --with-addons` installs each one from its upstream repo with the skills CLI, under the upstream license: [draw-icons](https://skills.ronykax.com/draw-icons) from [ronykax/skills](https://github.com/ronykax/skills), [Apache 2.0](https://github.com/ronykax/skills/blob/main/LICENSE), checked on 2026-11-30. No add-on text ships in this pack or its plugins.
+Extra skills listed in [INSTALL.md](INSTALL.md#extra-skills-from-other-repos) are not adapted or vendored; they install from their upstream repo under the upstream license: [draw-icons](https://skills.ronykax.com/draw-icons) from [ronykax/skills](https://github.com/ronykax/skills).

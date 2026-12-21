@@ -10,7 +10,7 @@ Before planning non-trivial work (chat or plan tool), apply [Plain language](wri
 4. Incorporate answers with [answer pressure](../grill-me/doctrine.md#answer-pressure) and [readiness check](../grill-me/doctrine.md#readiness-check), then post a separate **Locked in (tell me if this is wrong)** message (or reuse a current lock).
 5. Produce the plan with a high-level Mermaid **Change diagram** showing `### Before` and `### After` (same node IDs).
 
-Trivial asks skip the grill; honor explicit requests to skip under [pause, defer, and stop](../grill-me/doctrine.md#pause-defer-and-stop), keeping assumptions explicit. Reuse chat or [whole-stack](../task/doctrine.md#whole-stack-ticket-handoff) decisions.
+Trivial asks skip the grill; honor explicit requests to skip under [pause, defer, and stop](../grill-me/doctrine.md#pause-defer-and-stop), keeping assumptions explicit. Reuse chat or [whole-stack](shipping.md#stacked-pull-requests) decisions.
 
 ## Execution context
 

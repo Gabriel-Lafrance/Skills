@@ -2,9 +2,9 @@
 
 Report what ran and its output.
 
-## Knip (no dead code)
+## Dead code
 
-Inspect changed exports, dependencies, and reachability first. Run the repo's existing Knip script (scoped if adequate, full for broad dependency changes). If absent, inspect the import graph and disclose the gap; never install a new checker silently. Clean = exit 0 with no issues; fix findings instead of adding ignores.
+Inspect changed exports, dependencies, and reachability first. Run the stack's existing tool (Knip for JS/TS, `vulture`, `staticcheck`, compiler warnings). For Knip, run the script (scoped if adequate, full for broad dependency changes). If absent, inspect the import graph and disclose the gap; never install a new checker silently. Clean = exit 0 with no issues; fix findings instead of adding ignores.
 
 ## Cyclomatic complexity (cap of 6)
 
